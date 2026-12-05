@@ -1,0 +1,260 @@
+/* How I work page (website-process.html).
+   Every rule is scoped to #main (the page content) or dialog (the sample pop-ups),
+   so none of it changes the site header, menu or footer that styles.css draws.
+   Generated from the approved process-page mockup (Version B, TV Colors). */
+@font-face{font-family:Shrikhand;src:url(../fonts/shrikhand-normal-400.woff2)}
+@font-face{font-family:'DM Sans';font-weight:400 700;src:url(../fonts/dm-sans-normal-400-700.woff2)}
+@font-face{font-family:'Space Mono';src:url(../fonts/space-mono-normal-400.woff2)}
+@font-face{font-family:'Space Mono';font-weight:700;src:url(../fonts/space-mono-normal-700.woff2)}
+@font-face{font-family:'Pirata One';src:url(../fonts/pirata-one-normal-400.woff2)}
+@font-face{font-family:Yellowtail;src:url(../fonts/yellowtail-normal-400.woff2)}
+@font-face{font-family:VT323;src:url(../fonts/vt323-normal-400.woff2)}
+#main,dialog{--paper:#f4ebd9;--ink:#221f1b;--teal:#6cc4bf;--deep:#0e4546;--gold:#ebbd4e;--red:#842c1a;--pink:#f27aa6;--walnut:#7a4a2e;--cream:#fff7f0;
+--bars:linear-gradient(90deg,#d8d1c3 0 14.28%,#e8c547 0 28.57%,#58b6b1 0 42.85%,#82a64f 0 57.14%,#b65a93 0 71.43%,#c9492f 0 85.71%,#34589a 0)}
+:is(#main,dialog),:is(#main,dialog) *{box-sizing:border-box}
+#main{margin:0;font:1.0625rem/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+:is(#main,dialog) h1,:is(#main,dialog) h2,:is(#main,dialog) h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .6rem}
+:is(#main,dialog) h1{font-size:clamp(2rem,5vw,3.6rem)}
+:is(#main,dialog) h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+:is(#main,dialog) h3{font-size:1.25rem}
+:is(#main,dialog) p{margin:0 0 1rem}
+:is(#main,dialog) img{max-width:100%;display:block}
+:is(#main,dialog) .wrap{max-width:70rem;margin:auto;padding:0 1.25rem}
+:is(#main,dialog) .bar{background:var(--ink);color:var(--cream);font:700 .875rem 'Space Mono',monospace;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;padding:.55rem 1.25rem}
+:is(#main,dialog) .bar a{color:var(--gold)}
+:is(#main,dialog) button,:is(#main,dialog) .btn{font:700 1rem 'DM Sans',sans-serif;min-height:2.75rem;padding:.5rem 1.1rem;border:2px solid var(--ink);border-radius:2rem;background:var(--cream);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+:is(#main,dialog) button[aria-pressed=true],:is(#main,dialog) button[aria-selected=true],:is(#main,dialog) .btn.go{background:var(--gold)}
+:is(#main,dialog) :focus-visible{outline:3px solid #14595a;outline-offset:3px}
+:is(#main,dialog) .dark :focus-visible{outline-color:var(--gold)}
+:is(#main,dialog) .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:1rem}
+:is(#main,dialog) .shot{padding:0;border-radius:.6rem;overflow:hidden;background:#fff;text-align:left;border-width:3px}
+:is(#main,dialog) .shot img{width:100%}
+:is(#main,dialog) .shot span{display:block;padding:.5rem .75rem}
+:is(#main,dialog) .shot:hover{box-shadow:5px 5px 0 var(--ink)}
+dialog{border:3px solid var(--ink);border-radius:1rem;padding:1rem;width:min(70rem,94vw);max-width:94vw;overflow-x:hidden;max-height:94vh;background:var(--paper)}
+dialog::backdrop{background:#0009}
+dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
+:is(#main,dialog) .ba{position:relative;border:3px solid var(--ink);border-radius:.8rem;overflow:hidden;background:#fff;line-height:0}
+:is(#main,dialog) .ba img{width:100%}
+:is(#main,dialog) .ba .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+:is(#main,dialog) .ba::after{content:"";position:absolute;inset:0 auto 0 var(--x,50%);width:4px;margin-left:-2px;background:var(--gold)}
+:is(#main,dialog) .bal{display:flex;justify-content:space-between;font-weight:700;margin-top:.5rem;gap:1rem}
+:is(#main,dialog) input[type=range]{width:100%;accent-color:#14595a;height:2.5rem}
+:is(#main,dialog) fieldset{border:2px solid currentColor;border-radius:.8rem;margin:0 0 1rem;padding:.8rem 1rem}
+:is(#main,dialog) legend{font-weight:700;padding:0 .4rem}
+:is(#main,dialog) fieldset label{display:inline-flex;gap:.5rem;align-items:center;margin:.2rem 1.2rem .2rem 0;min-height:2rem}
+:is(#main,dialog) input[type=radio],:is(#main,dialog) input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:#14595a}
+:is(#main,dialog) .merge{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+:is(#main,dialog) .merge figure,:is(#main,dialog) .art figure{margin:0}
+:is(#main,dialog) .merge img,:is(#main,dialog) .art img{border:3px solid var(--ink);border-radius:.5rem}
+:is(#main,dialog) figcaption{font-size:1rem;margin-top:.4rem}
+:is(#main,dialog) .merge .out{grid-column:1/-1}
+:is(#main,dialog) .art{display:grid;gap:1.25rem}
+:is(#main,dialog) .check{list-style:none;padding:0;columns:2 14rem}
+:is(#main,dialog) .check li{margin:.35rem 0}
+:is(#main,dialog) .check li::before{content:"✓ ";font-weight:700}
+:is(#main,dialog) .note{font-size:1rem}
+@media(max-width:34rem){:is(#main,dialog) .merge{grid-template-columns:1fr}}
+:is(#main,dialog) .fb{background:#fff;color:var(--ink);border:3px solid var(--ink);border-left:12px solid var(--gold);border-radius:.8rem;padding:1rem 1.25rem;margin:1.25rem 0}
+:is(#main,dialog) .fb p{margin:0 0 .6rem}
+:is(#main,dialog) .fb .chg{border-top:2px dashed #5a5048;padding-top:.6rem;margin:0}
+:is(#main,dialog) .rough{background:#fdf3cf;color:var(--ink);border:3px solid var(--ink);border-radius:.8rem;padding:.8rem 1.1rem;margin-bottom:1.25rem}
+:is(#main,dialog) .trail{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.6rem}
+:is(#main,dialog) .trail li{flex:1 1 7rem;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:.8rem;padding:.6rem;text-align:center}
+:is(#main,dialog) .trail b{display:block;font:2rem/1 Shrikhand,serif}
+:is(#main,dialog) .tag{display:inline-block;font:700 .875rem 'Space Mono',monospace;border:2px solid var(--ink);border-radius:2rem;padding:.1rem .7rem;background:#fff;color:var(--ink);margin-bottom:.75rem}
+:is(#main,dialog) .tag.r{background:#cfe8b5}
+:is(#main,dialog) .law{background:#fff;color:var(--ink);border:2px dashed var(--red);border-radius:.6rem;padding:.7rem 1rem;margin:1rem 0 0}
+:is(#main,dialog) .ym{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+:is(#main,dialog) .ym p{background:#fff;border:2px solid var(--ink);border-radius:.7rem;padding:.6rem .9rem;margin:0}
+:is(#main,dialog) .try{margin:1.25rem 0 .6rem;color:var(--red)}
+:is(#main,dialog) .ck ul{list-style:none;padding:0;margin:0}
+:is(#main,dialog) .ck label,:is(#main,dialog) .feat label{display:flex;gap:.6rem;align-items:center;padding:.4rem 0;min-height:2.5rem}
+:is(#main,dialog) .tb>div:first-child{display:flex;flex-wrap:wrap;gap:.5rem}
+:is(#main,dialog) .tp{background:#fff;border:3px solid var(--ink);border-radius:.7rem;padding:1rem;margin-top:.75rem}
+:is(#main,dialog) .cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:.6rem}
+:is(#main,dialog) .cal button{border-radius:.5rem;border-top:14px solid var(--red)}
+:is(#main,dialog) .calout{font-weight:700;margin-top:.8rem}
+:is(#main,dialog) .scroll{overflow-x:auto}
+:is(#main,dialog) table{border-collapse:collapse;width:100%;background:#fff;margin-bottom:.8rem}
+:is(#main,dialog) th,:is(#main,dialog) td{border:2px solid var(--ink);padding:.4rem .7rem;text-align:left}
+:is(#main,dialog) .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;margin-bottom:.8rem}
+:is(#main,dialog) .logos button{border-radius:.8rem;background:#fff}
+:is(#main,dialog) .logos button[aria-pressed=true]{background:var(--gold)}
+:is(#main,dialog) .logos img{height:9rem;object-fit:contain;margin:auto}
+:is(#main,dialog) .feat{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+:is(#main,dialog) .mini{background:#fff;border:3px solid var(--ink);border-radius:.8rem;padding:1rem;min-height:9rem}
+:is(#main,dialog) .mini ul{list-style:none;padding:0}
+:is(#main,dialog) .sf{display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem;max-width:26rem}
+:is(#main,dialog) .sf label{display:grid;gap:.2rem;font-weight:700}
+:is(#main,dialog) .sf input,:is(#main,dialog) .sf select{width:100%;min-width:0;font:inherit;padding:.5rem;border:2px solid var(--ink);border-radius:.4rem;min-height:2.75rem}
+:is(#main,dialog) .inbox p{background:#cfe8b5;border:2px solid var(--ink);border-radius:.5rem;padding:.6rem;margin:0}
+:is(#main,dialog) .kan{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+:is(#main,dialog) .kan>div{background:#fff;border:3px solid var(--ink);border-radius:.6rem;padding:.6rem;min-height:11rem}
+:is(#main,dialog) .kan button{display:block;width:100%;margin-top:.5rem;border-radius:.4rem;background:#fdf3cf;padding:.5rem}
+@media(max-width:34rem){:is(#main,dialog) .ym,:is(#main,dialog) .feat{grid-template-columns:1fr}
+:is(#main,dialog) .kan{grid-template-columns:1fr}
+:is(#main,dialog) .kan>div{min-height:5rem}}
+:is(#main,dialog) .audit .ah{background:#fff;border:3px solid var(--ink);border-radius:.6rem;padding:.7rem 1rem}
+:is(#main,dialog) .sum{list-style:none;padding:0;margin:.8rem 0;display:flex;flex-wrap:wrap;gap:.5rem}
+:is(#main,dialog) .sum li{border:2px solid var(--ink);border-radius:2rem;padding:.2rem .8rem;background:#fff}
+:is(#main,dialog) .grp{margin:1.2rem 0 .4rem;font:1.2rem Shrikhand,serif}
+:is(#main,dialog) h4{margin:.8rem 0 .3rem}
+:is(#main,dialog) .fds{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+:is(#main,dialog) .fd,:is(#main,dialog) .tr{background:#fff;border:2px solid var(--ink);border-radius:.6rem;padding:.7rem .9rem}
+:is(#main,dialog) .fd h4,:is(#main,dialog) .tr h4{margin:.4rem 0 .3rem;font-size:1.05rem}
+:is(#main,dialog) .fd p,:is(#main,dialog) .tr p{margin:0 0 .3rem}
+:is(#main,dialog) .pri{display:inline-block;font:700 .875rem 'Space Mono',monospace;border:2px solid var(--ink);border-radius:2rem;padding:.05rem .6rem;color:var(--ink)}
+:is(#main,dialog) .pri.hi{background:#f5b3a6}
+:is(#main,dialog) .pri.md{background:#f6d98a}
+:is(#main,dialog) .pri.lo{background:#dcd6f2}
+:is(#main,dialog) .pri.keep,:is(#main,dialog) .pri.ok{background:#cfe8b5}
+:is(#main,dialog) .pri.rep{background:#b9dfe0}
+:is(#main,dialog) .quote h4{margin:.8rem 0 .2rem}
+:is(#main,dialog) .quote ul{margin:0;padding-left:1.2rem}
+:is(#main,dialog) .qf{border-top:2px dashed var(--ink);padding-top:.6rem;margin:.8rem 0 0}
+:is(#main,dialog) .ba2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.8rem}
+:is(#main,dialog) .ba2 figure{margin:0}
+:is(#main,dialog) .ba2 figcaption{font-weight:700;margin-bottom:.3rem}
+:is(#main,dialog) .mk{border:3px solid var(--ink);border-radius:.6rem;background:#fff;padding:.7rem;font-size:1rem}
+:is(#main,dialog) .mk p{margin:.5rem 0}
+:is(#main,dialog) .mkh{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+:is(#main,dialog) .mk i{display:inline-grid;place-items:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--ink);color:#fff;font:700 .8rem 'Space Mono',monospace;margin-left:.3rem;vertical-align:middle}
+:is(#main,dialog) .mk .pic{background:#e4e0d8;border:1px dashed #6b645b;padding:.1rem .4rem;font-style:italic}
+:is(#main,dialog) .mk .gray{color:#555555}
+:is(#main,dialog) .mk a{color:var(--ink);font-weight:700}
+:is(#main,dialog) .mkf{border:2px solid var(--ink);border-radius:.4rem;padding:.5rem}
+:is(#main,dialog) .mkf span{display:block;border:1px solid #6b645b;border-radius:.3rem;padding:.3rem;margin-bottom:.4rem;color:#5a5048}
+:is(#main,dialog) .mkf button{min-height:2rem;padding:.2rem .9rem}
+:is(#main,dialog) .err{color:#9b2c1c;font-weight:700}
+:is(#main,dialog) .okm{color:#2f5d1e;font-weight:700}
+:is(#main,dialog) .chg2{padding-left:1.3rem}
+:is(#main,dialog) .chg2 li{margin:.3rem 0}
+:is(#main,dialog) .feat small{font-size:.95rem}
+:is(#main,dialog) .kan2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(10rem,100%),1fr));gap:.6rem}
+:is(#main,dialog) .kan2>div{background:#fff;border:2px solid var(--ink);border-radius:.6rem;padding:.6rem}
+:is(#main,dialog) .kan2 p{border:2px solid var(--ink);border-radius:.4rem;padding:.4rem .5rem;margin:.4rem 0 0;background:var(--paper)}
+:is(#main,dialog) .kan2 span{display:block;font-weight:700}
+:is(#main,dialog) .kan2 small{font-size:.95rem}
+:is(#main,dialog) .oth{display:flex !important;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.4rem !important;width:100%}
+:is(#main,dialog) .oth input{font:inherit;flex:1 1 10rem;min-width:0;padding:.4rem .5rem;border:2px solid var(--ink);border-radius:.4rem;min-height:2.5rem}
+:is(#main,dialog) .pals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.2rem .8rem}
+:is(#main,dialog) .pals label{margin:.2rem 0 !important}
+:is(#main,dialog) .sw{display:inline-flex;border:2px solid var(--ink);border-radius:.3rem;overflow:hidden;flex:none}
+:is(#main,dialog) .sw i{width:1.1rem;height:1.6rem}
+:is(#main,dialog) .org-top{background:#fff;border:4px solid var(--ink);border-radius:.6rem;padding:.7rem 1rem;box-shadow:5px 5px 0 var(--ink)}
+:is(#main,dialog) .org b{display:block;margin:.3rem 0 .1rem}
+:is(#main,dialog) .org-top b{font:1.2rem/1.2 Shrikhand,serif}
+:is(#main,dialog) .org small{display:block;font-size:.95rem}
+:is(#main,dialog) .org-dbas{list-style:none;margin:0;padding:1rem 0 0 1.4rem}
+:is(#main,dialog) .org-dbas li{position:relative;margin:0 0 .8rem 1.4rem;background:#fff;border:2px solid var(--ink);border-radius:.6rem;padding:.6rem .8rem}
+:is(#main,dialog) .org-dbas li::before{content:"";position:absolute;left:calc(-1.4rem - 2px);top:1.3rem;width:1.4rem;border-top:3px dashed var(--ink)}
+:is(#main,dialog) .org-dbas li::after{content:"";position:absolute;left:calc(-1.4rem - 3.5px);top:0;bottom:-.8rem;border-left:3px dashed var(--ink)}
+:is(#main,dialog) .org-dbas li:first-child::after{top:-1rem}
+:is(#main,dialog) .org-dbas li:last-child::after{bottom:auto;height:1.3rem}
+:is(#main,dialog) .org-dbas li:only-child::after{top:-1rem}
+:is(#main,dialog) .org.h .org-top{max-width:26rem;margin:0 auto;text-align:center}
+:is(#main,dialog) .org.h .org-dbas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:2.6rem 0 0;position:relative}
+:is(#main,dialog) .org.h .org-dbas::before{content:"";position:absolute;top:1.3rem;left:16.66%;right:16.66%;border-top:3px dashed var(--ink)}
+:is(#main,dialog) .org.h .org-dbas::after{content:"";position:absolute;top:0;left:calc(50% - 1.5px);height:1.3rem;border-left:3px dashed var(--ink)}
+:is(#main,dialog) .org.h .org-dbas li{margin:0;text-align:center}
+:is(#main,dialog) .org.h .org-dbas li::before{left:calc(50% - 1.5px);top:calc(-1.3rem - 2px);width:0;height:1.3rem;border-top:0;border-left:3px dashed var(--ink)}
+:is(#main,dialog) .org.h .org-dbas li::after{display:none}
+:is(#main,dialog) .orgdlg{max-width:52rem}
+:is(#main,dialog) .orgdlg h2{text-align:center}
+:is(#main,dialog) .dlgclose{text-align:center;margin:1rem 0 0}
+:is(#main,dialog) .org .note b{display:inline;margin:0}
+@media(max-width:34rem){:is(#main,dialog) .orgdlg{padding:.75rem}
+:is(#main,dialog) .org.h .org-dbas{gap:.35rem}
+:is(#main,dialog) .org.h .org-dbas li{padding:.45rem .3rem;overflow-wrap:anywhere}
+:is(#main,dialog) .org.h .org-dbas b{font-size:.95rem}
+:is(#main,dialog) .org.h .org-top{padding:.6rem .7rem}
+:is(#main,dialog) .orgdlg h2{font-size:1.4rem}}
+:is(#main,dialog) .log caption{text-align:left;font-weight:700;padding:.4rem 0}
+:is(#main,dialog) .logjobs{margin-bottom:1rem}
+:is(#main,dialog) .log .sum{margin-top:1rem}
+@media(max-width:34rem){:is(#main,dialog) .log th,:is(#main,dialog) .log td{padding:.35rem .4rem}
+:is(#main,dialog) .log td:first-child{white-space:nowrap}}
+:is(#main,dialog) .ailogo{background:#fff;border:2px solid var(--ink);border-radius:.6rem;padding:.7rem .9rem;margin-top:1rem}
+:is(#main,dialog) .ailogo h4{margin:.3rem 0 .3rem}
+:is(#main,dialog) .ailogo .check li{margin:.4rem 0}
+:is(#main,dialog) .ailogo a{color:var(--ink);font-weight:700}
+:is(#main,dialog) #pop-h:focus{outline:none}
+:is(#main,dialog) .mh{margin:0 0 .5rem}
+:is(#main,dialog) .check.two{columns:2 11rem}
+:is(#main,dialog) .qtab input{width:100%;min-width:3.5em;box-sizing:border-box}
+:is(#main,dialog) .qtab td,:is(#main,dialog) .qtab th{padding:.3rem}
+dialog fieldset{min-width:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:is(#main,dialog) #app{max-width:62rem;margin:auto;padding:0 1.25rem 3rem}
+:is(#main,dialog) .intro{max-width:44rem;margin:0 auto;padding:3rem 0 1rem;text-align:center}
+:is(#main,dialog) .kick{font:700 1rem 'Space Mono',monospace;margin:0 0 .3rem}
+:is(#main,dialog) .jump{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center;margin-top:1.4rem}
+:is(#main,dialog) .jump a{color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:2rem;padding:.35rem .9rem;font-weight:700;text-decoration:none}
+:is(#main,dialog) .jump a:hover{background:var(--gold)}
+:is(#main,dialog) .jump span{font-weight:700}
+:is(#main,dialog) .stage{scroll-margin-top:1rem;text-align:center;padding-top:1rem}
+:is(#main,dialog) .stage>h2{margin:1.5rem 0 .3rem}
+:is(#main,dialog) .sub{max-width:36rem;margin:0 auto 1rem}
+:is(#main,dialog) .chain{list-style:none;padding:0;margin:0 auto;max-width:40rem;text-align:left}
+:is(#main,dialog) .node{position:relative;padding-bottom:3rem}
+:is(#main,dialog) .node::before{content:"";position:absolute;left:50%;bottom:.3rem;height:2.4rem;width:4px;margin-left:-2px;background:var(--ink)}
+:is(#main,dialog) .node::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-9px;border:9px solid #0000;border-top:11px solid var(--ink);border-bottom:0}
+:is(#main,dialog) .card{background:#fff;border:3px solid var(--ink);border-top:14px solid var(--c);border-radius:.8rem;padding:1rem 1.2rem}
+:is(#main,dialog) .card h3{margin:.2rem 0 .5rem}
+:is(#main,dialog) .card p{margin:0 0 .4rem}
+:is(#main,dialog) .top{display:flex;gap:.4rem;flex-wrap:wrap}
+:is(#main,dialog) .top .tag{margin:0}
+:is(#main,dialog) .opt .card{border-style:dashed;border-top-style:solid}
+:is(#main,dialog) .me b,:is(#main,dialog) .you b{display:inline-block;min-width:2.6rem}
+:is(#main,dialog) details{margin-top:.6rem}
+:is(#main,dialog) summary{cursor:pointer;font-weight:700;color:var(--red);padding:.3rem 0}
+:is(#main,dialog) .exi{margin-top:.8rem}
+:is(#main,dialog) .slip{background:#fdf3cf;border:2px dashed var(--ink);padding:.6rem 1rem;border-radius:.5rem}
+:is(#main,dialog) .loop{text-align:center;font-weight:700;margin:.5rem 0 -.5rem;color:var(--red)}
+:is(#main,dialog) .dec{display:inline-block;background:var(--ink);padding:4px;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);margin:1rem auto .6rem}
+:is(#main,dialog) .dec span{display:block;background:var(--gold);clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);padding:1.3rem 3.5rem;font:1.6rem/1.1 Shrikhand,serif}
+:is(#main,dialog) .split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;position:relative;padding-top:2.4rem;margin-top:1rem}
+:is(#main,dialog) .split::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;height:4px;background:var(--ink)}
+:is(#main,dialog) .lane{min-width:0;position:relative;background:color-mix(in srgb,var(--c) 22%,#fff);border:3px solid var(--ink);border-radius:1rem;padding:1rem;scroll-margin-top:1rem}
+:is(#main,dialog) .lane::before{content:"";position:absolute;top:-2.6rem;left:50%;width:4px;height:2.5rem;margin-left:-2px;background:var(--ink)}
+:is(#main,dialog) .lane>h2{font-size:1.35rem;margin:.2rem 0}
+:is(#main,dialog) .lane .sub{font-size:1rem}
+:is(#main,dialog) .lane .law{text-align:left;font-size:1rem;margin-bottom:1rem}
+:is(#main,dialog) .lane .node:last-child{padding-bottom:0}
+:is(#main,dialog) .lane .node:last-child::before,:is(#main,dialog) .lane .node:last-child::after{display:none}
+:is(#main,dialog) .end{font-weight:700;margin:1rem 0 0;font-size:1rem}
+:is(#main,dialog) .join{height:3rem;position:relative}
+:is(#main,dialog) .join::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+:is(#main,dialog) .outro{padding-top:2rem;text-align:left;max-width:44rem;margin:auto}
+:is(#main,dialog) .outro p:first-child{text-align:left}
+@media(max-width:34rem){:is(#main,dialog) .lane{padding:.7rem}
+:is(#main,dialog) .card{padding:.9rem}}
+@media(max-width:52rem){:is(#main,dialog) .split{grid-template-columns:minmax(0,1fr);padding-top:0}
+:is(#main,dialog) .split::before,:is(#main,dialog) .lane::before{display:none}
+:is(#main,dialog) .lane{margin-bottom:.5rem}
+:is(#main,dialog) .dec span{padding:1rem 2.4rem;font-size:1.3rem}}
+:is(#main,dialog) .anim .node,:is(#main,dialog) .anim .dec,:is(#main,dialog) .anim .lane>h2{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+:is(#main,dialog) .anim .in{opacity:1;transform:none}
+#main{background:var(--paper)}
+:is(#main,dialog) .intro{background:#77c8c4;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:2rem;margin-top:2.5rem}
+:is(#main,dialog) .intro::after{content:"";display:block;height:14px;background:var(--bars);margin:1.5rem -2rem -2rem;border-top:4px solid var(--ink)}
+:is(#main,dialog) .stage>h2 span{display:inline-block;background:var(--c);border:4px solid var(--ink);padding:.3rem 1.3rem;box-shadow:5px 5px 0 var(--ink)}
+:is(#main,dialog) .card{border-width:4px;border-top-width:16px;box-shadow:6px 6px 0 var(--ink)}
+:is(#main,dialog) .lane{border-width:4px;box-shadow:6px 6px 0 var(--ink)}
+:is(#main,dialog) .notform{border:3px dashed currentColor;border-radius:.6rem;padding:.8rem 1rem;text-align:left}
+:is(#main,dialog) .fbwhat{font-style:italic}
+:is(#main,dialog) .notform a{color:var(--ink);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+:is(#main,dialog) .outro h2{margin-top:1.5rem}
+:is(#main,dialog) .why{max-width:44rem;margin:2.5rem auto 1rem;background:#fff;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:1.5rem 2rem}
+:is(#main,dialog) .why h2{text-align:center}
+:is(#main,dialog) .why p:last-child{margin-bottom:0}
+@media(max-width:34rem){:is(#main,dialog) .why{padding:1.2rem}}
+:is(#main,dialog) .gowrap{text-align:center;margin:2rem 0}
+:is(#main,dialog) .slip h4{margin:.8rem 0 .2rem}
+:is(#main,dialog) .slip ul{margin:0;padding-left:1.2rem}
+:is(#main,dialog) #design>h2 span{background:#77c8c4}
+:is(#main,dialog) .lead{background:#fdf3cf;border:3px solid var(--ink);border-left:12px solid var(--gold);border-radius:.6rem;padding:.7rem .9rem;margin:.3rem 0 .8rem}
+:is(#main,dialog) .lead p{margin:0 0 .4rem}
+:is(#main,dialog) .lead p:last-child{margin:0;font-weight:700}
