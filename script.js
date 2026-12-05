@@ -953,3 +953,48 @@
       });
   });
 })();
+
+// ---- How I Work banner: VHS tape goes into the VCR, then the steps roll up on the TV ----
+// Plays every time the banner comes into view (scrolling down or back up) and rewinds once it's fully
+// off screen, so it starts fresh next time. The green PLAY display on the VCR is a button that replays it.
+// The Pause buttons (hero and header) and "reduce motion" show the finished frame (steps on the TV) instead;
+// pausing mid-play jumps straight to that frame rather than freezing the tape halfway.
+(function () {
+  var boxes = [].slice.call(document.querySelectorAll('.hiw-box'));
+  if (!boxes.length) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var narrow = window.matchMedia('(max-width: 36em)');   // phones: crop the drawing in to the TV and VCR (matches styles.css)
+  var isPaused = function () { return document.documentElement.classList.contains('motion-paused'); };
+  var PLAY_MS = 12800;   // the whole scene, from tape to the last credit (see the timeline in styles.css)
+  boxes.forEach(function (box) {
+    var svg = box.querySelector('.hiw-vcr');
+    var replay = box.querySelector('.hiw-replay');
+    var timer;
+    var crop = function () { svg.setAttribute('viewBox', narrow.matches ? '4 -14 346 479' : '-4 -14 424 479'); };
+    crop();
+    if (narrow.addEventListener) narrow.addEventListener('change', crop);
+    var finish = function () { clearTimeout(timer); svg.classList.remove('is-playing'); svg.classList.add('is-done'); };
+    var rewind = function () { clearTimeout(timer); svg.classList.remove('is-playing', 'is-done'); };
+    var play = function () {
+      if (reduce || isPaused()) { finish(); return; }
+      rewind();
+      void svg.getBoundingClientRect();   // let the browser see the rewound state so the animation starts over
+      svg.classList.add('is-playing');
+      timer = setTimeout(finish, PLAY_MS);
+    };
+    if (replay) replay.addEventListener('click', play);
+    document.addEventListener('motionchange', function (e) {
+      if (e.detail && e.detail.paused && svg.classList.contains('is-playing')) finish();
+    });
+    if (reduce || !('IntersectionObserver' in window)) { finish(); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.intersectionRatio >= 0.5) {
+          if (!svg.classList.contains('is-playing') && !svg.classList.contains('is-done')) play();
+        } else if (!e.isIntersecting) {
+          rewind();   // fully off screen: rewind for next time
+        }
+      });
+    }, { threshold: [0, 0.5] }).observe(svg);
+  });
+})();

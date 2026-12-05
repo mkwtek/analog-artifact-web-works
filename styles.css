@@ -72,6 +72,16 @@
   src: url(fonts/yellowtail-normal-400.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* Permanent Marker: hand-lettered marker look, used for the "How I work" label on the
+   VHS tape end in the How I Work banner (Latin subset from Google Fonts, Apache License 2.0) */
+@font-face {
+  font-family: 'Permanent Marker';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/permanent-marker-normal-400.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face {
   font-family: 'DM Sans';
   font-style: italic;
@@ -2138,6 +2148,104 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 #process:hover .r-needle, #process:focus-within .r-needle { transform: rotate(55deg); }
 @media (prefers-reduced-motion: reduce) { .r-needle { transition: none; } }
 @media (max-width: 40em) { .radio50 { width: min(11rem, 60%); } }
+
+/* ---------- How I Work banner (home Process section and the end of each landing page) ----------
+   A bold card with a color-bar stripe on top. Beside the text, a little basement video room: a VHS tape
+   goes into the VCR, the TV flickers, and the steps roll up like movie credits, then stay on screen.
+   Markup: .hiw > .hiw-bars + .hiw-in > (.hiw-box: the drawing, the 3D tape and the replay button) + text.
+   script.js plays it every time it scrolls into view and rewinds it once it's fully off screen.
+   The Pause buttons (hero and header) and "reduce motion" show the finished frame instead. */
+.hiw { container-type: inline-size; margin-top: 2rem; border: 3px solid var(--ink); border-radius: 1rem; box-shadow: 6px 6px 0 var(--ink); background: #fff7f0; overflow: hidden; }
+/* the seven test-pattern colors as one stripe */
+.hiw-bars { height: 1.4rem; border-bottom: 3px solid var(--ink); background: linear-gradient(90deg, var(--bar-gray) 0 14.28%, var(--bar-yellow) 0 28.57%, var(--bar-cyan) 0 42.85%, var(--bar-green) 0 57.14%, var(--bar-magenta) 0 71.43%, var(--bar-red) 0 85.71%, var(--bar-blue) 0); }
+/* Layout follows the banner's own width, so it fits the wide home page and the narrower landing pages:
+   stacked (drawing on top) when narrow, side by side once there's room */
+.hiw-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2.25rem; align-items: center; padding: 1rem; }
+.hiw-box { max-width: 28rem; width: 100%; margin: 0 auto; }
+@container (min-width: 36rem) { .hiw-in { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); padding: 1.5rem; } }
+@container (min-width: 54rem) { .hiw-in { grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); padding: 1.75rem; } }
+.hiw-eye { font: 700 0.95rem 'Space Mono', monospace; margin: 0; color: #8f2f1c; text-transform: uppercase; letter-spacing: 0.05em; }   /* darker red than --red-text so small text passes AAA on the cream card (7.65:1) */
+.hiw .hiw-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0.2rem 0 0.6rem; line-height: 1.1; }   /* same look as an h3 or an h2 (landing pages) */
+.hiw-in p { margin: 0 0 1rem; }
+.hiw-vcr { display: block; width: 100%; height: auto; }
+
+/* The scene's own timeline (12.8s in all):
+   0-4.6s  the 3D tape rises into the slot and goes in (see the tape notes below)
+   4.6s    the VCR clock (blinking 12:00, of course) switches to PLAY
+   4.7s    the TV flickers static, then flashes color bars
+   6.1s    the credits roll up for 6.5s and stop with the whole step list showing */
+.hiw-clock { animation: hiw-blink 1s steps(1) infinite; }
+.hiw-play, .hiw-static, .hiw-colorbars { opacity: 0; }
+.hiw-credits { transform: translateY(190px); }
+.hiw-vcr.is-playing .hiw-clock { animation: hiw-blink 1s steps(1) infinite, hiw-off 0s 4.6s forwards; }
+.hiw-vcr.is-playing .hiw-play { animation: hiw-on 0s 4.6s forwards; }
+.hiw-vcr.is-playing .hiw-static { animation: hiw-static 0.7s 4.7s steps(4) forwards; }
+.hiw-vcr.is-playing .hiw-colorbars { animation: hiw-colorbars 0.9s 5.3s forwards; }
+.hiw-vcr.is-playing .hiw-credits { animation: hiw-roll 6.5s 6.1s linear forwards; }
+@keyframes hiw-blink { 50% { opacity: 0; } }
+@keyframes hiw-off { to { opacity: 0; visibility: hidden; } }
+@keyframes hiw-on { to { opacity: 1; } }
+@keyframes hiw-static { 0% { opacity: 0.9; } 25% { opacity: 0.4; } 50% { opacity: 1; } 75% { opacity: 0.6; } 100% { opacity: 0; } }
+@keyframes hiw-colorbars { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes hiw-roll { to { transform: translateY(0); } }
+/* Finished frame: after the animation, while paused, and with reduced motion. PLAY stays lit and the steps stay on the TV. */
+.hiw-vcr.is-done .hiw-clock { display: none; }
+.hiw-vcr.is-done .hiw-play { opacity: 1; animation: none; }
+.hiw-vcr.is-done .hiw-credits { transform: none; animation: none; }
+.hiw-vcr.is-done .hiw-static, .hiw-vcr.is-done .hiw-colorbars { opacity: 0; animation: none; }
+.hiw-vcr.is-done ~ .hiw-tape { display: none; }
+
+/* The 3D VHS tape: HTML boxes in real CSS 3D (SVG can't do true perspective), laid over the drawing.
+   --u is one unit of the drawing's viewBox, so the tape lines up with the drawing at any size.
+   The drawing is 424 units wide; phones crop in to 346 (script.js swaps the viewBox to match).
+   The tape is 118 x 66 x 18 units, close to a real VHS shell's proportions. */
+.hiw-box { position: relative; container-type: inline-size; --vbx: -4; --vbw: 424; --vby: -14; }
+@media (max-width: 36em) { .hiw-box { --vbx: 4; --vbw: 346; } .hiw-tapes-side { display: none; } }   /* phones: TV and VCR only, so the steps stay big */
+.hiw-tape { --u: calc(100cqw / var(--vbw)); position: absolute; inset: 0; pointer-events: none;
+  perspective: calc(760 * var(--u)); perspective-origin: calc((110 - var(--vbx)) * var(--u)) 30%; }   /* viewed from just above, centered on the slot, so nothing skews sideways */
+.hiw-t { position: absolute; left: calc((51 - var(--vbx)) * var(--u)); top: calc((299 - var(--vby)) * var(--u)); width: calc(118 * var(--u)); height: calc(66 * var(--u));
+  transform-style: preserve-3d; transform: translate(calc(-4 * var(--u)), calc(66 * var(--u))) rotateZ(-6deg); }   /* resting spot: held in front of the VCR, below the slot */
+.hiw-tf { position: absolute; backface-visibility: hidden; background: #1a1817; box-shadow: inset 0 0 0 calc(1.5 * var(--u)) #000; }
+.hiw-tf svg { display: block; width: 100%; height: 100%; }
+.hiw-tf-front, .hiw-tf-back { inset: 0; }
+.hiw-tf-front { transform: translateZ(calc(9 * var(--u))); }   /* sticker side with the reel window */
+.hiw-tf-back { transform: rotateY(180deg) translateZ(calc(9 * var(--u))); }
+.hiw-tf-top, .hiw-tf-end { left: 0; width: 100%; height: calc(18 * var(--u)); top: calc(24 * var(--u)); }
+.hiw-tf-top { transform: rotateX(90deg) translateZ(calc(33 * var(--u))); }
+.hiw-tf-end { transform: rotateX(-90deg) translateZ(calc(33 * var(--u))); }   /* the end with the marker label, which turns to face you */
+.hiw-tf-left, .hiw-tf-right { top: 0; height: 100%; width: calc(18 * var(--u)); left: calc(50 * var(--u)); }
+.hiw-tf-left { transform: rotateY(-90deg) translateZ(calc(59 * var(--u))); }
+.hiw-tf-right { transform: rotateY(90deg) translateZ(calc(59 * var(--u))); }
+/* Tape motion (4.6s, slow enough to follow):
+   0-40%   rises from below the VCR and tips back at the same time, so it never climbs past the slot: the sticker
+           side lies back like a road going off into the distance, the marker-label end turns to face you,
+           and the far end slips into the slot
+   40-72%  holds, half in the slot (like a hand about to push it), so the end label can be read
+   72-100% pushed in, away from you, tipping down until the label end faces you square, so it reads clearly before it disappears
+   The clip hides anything above the top edge of the slot, because that part is inside the VCR. The fade sits on the
+   outer layer on purpose: fading the 3D box itself makes the browser flatten it, and the end label would vanish. */
+.hiw-vcr.is-playing ~ .hiw-tape .hiw-t { animation: hiw-tape 4.6s cubic-bezier(.4, 0, .3, 1) forwards; }
+.hiw-vcr.is-playing ~ .hiw-tape { animation: hiw-tapeclip 4.6s linear forwards; }
+@keyframes hiw-tape {
+  0% { transform: translate(calc(-4 * var(--u)), calc(66 * var(--u))) rotateZ(-6deg) translateZ(0) rotateX(0); }
+  20% { transform: translate(calc(-2 * var(--u)), calc(40 * var(--u))) rotateZ(-3deg) translateZ(calc(8 * var(--u))) rotateX(34deg); }
+  40%, 72% { transform: translate(0, 0) rotateZ(0) translateZ(calc(14 * var(--u))) rotateX(72deg); }
+  97% { transform: translate(0, calc(-3 * var(--u))) rotateZ(0) translateZ(calc(-48 * var(--u))) rotateX(86deg); }
+  100% { transform: translate(0, calc(-3 * var(--u))) rotateZ(0) translateZ(calc(-52 * var(--u))) rotateX(87deg); }
+}
+@keyframes hiw-tapeclip {
+  0%, 97% { clip-path: inset(calc((332 - var(--vby)) * var(--u)) 0 0 0); opacity: 1; }
+  100% { clip-path: inset(calc((332 - var(--vby)) * var(--u)) 0 0 0); opacity: 0; }
+}
+
+/* Replay button: an invisible button laid exactly over the green PLAY display on the VCR (drawing units 216-304 x 322-356,
+   a little bigger than the display so it's at least 24px tall on phones). Hover or keyboard focus lights it with a gold ring.
+   Hidden while animations are paused or reduced, since it would only show the finished frame anyway. */
+.hiw-replay { --u: calc(100cqw / var(--vbw)); position: absolute; left: calc((216 - var(--vbx)) * var(--u)); top: calc((322 - var(--vby)) * var(--u));
+  width: calc(88 * var(--u)); height: calc(34 * var(--u)); padding: 0; border: 0; border-radius: calc(5 * var(--u)); background: transparent; cursor: pointer; }
+.hiw-replay:hover, .hiw-replay:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 0 6px var(--ink); }
+.motion-paused .hiw-replay { display: none; }
+@media (prefers-reduced-motion: reduce) { .hiw-replay { display: none; } }
 
 /* ==========================================================================
    About
