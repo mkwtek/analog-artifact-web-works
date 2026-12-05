@@ -241,6 +241,9 @@ html{scroll-behavior:smooth}
 :is(#main,dialog) .dec span{padding:1rem 2.4rem;font-size:1.3rem}}
 :is(#main,dialog) .anim .node,:is(#main,dialog) .anim .dec,:is(#main,dialog) .anim .lane>h2{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
 :is(#main,dialog) .anim .in{opacity:1;transform:none}
+/* While animations are paused (the round header button), cards don't slide in: they're all simply there.
+   Also covers pausing partway down the page, since this rule wins over the hidden starting state. */
+.motion-paused :is(#main,dialog) .anim :is(.node,.dec,.lane>h2){opacity:1;transform:none;transition:none}
 #main{background:var(--paper)}
 :is(#main,dialog) .intro{background:#77c8c4;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:2rem;margin-top:2.5rem}
 :is(#main,dialog) .intro::after{content:"";display:block;height:14px;background:var(--bars);margin:1.5rem -2rem -2rem;border-top:4px solid var(--ink)}

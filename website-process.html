@@ -13,8 +13,10 @@
   <link rel="preload" href="fonts/new-rocker-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-mono-normal-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=305">
+  <!-- Pause setting saved from any page (the round header button): applied before the page draws, so nothing moves first -->
+  <script>try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
   <!-- Styles for the process flow chart and its sample pop-ups, scoped so they never touch the header or footer -->
-  <link rel="stylesheet" href="process/process.css?v=2">
+  <link rel="stylesheet" href="process/process.css?v=3">
 </head>
 <body class="landing" data-v="b">
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="letterpress" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.75" result="speck"/><feComposite in="SourceGraphic" in2="speck" operator="in" result="inked"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="inked" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -52,6 +54,26 @@
           <li><a class="nav-cta" href="./#contact">Start a project</a></li>
         </ul>
       </nav>
+      <p class="visually-hidden" id="motion-note">Nonstop motion can distract some people or even make them feel sick. Accessibility guidelines say visitors need a way to stop it, so here's the off switch.</p>
+      <!-- Round pause/play button for every animation on the page, always within reach in the header (same setting as the
+           button in the home page hero, remembered across pages). "PLAY/PAUSE" curves over the top of the circle and "ANIMATIONS" under the bottom, so it's
+           clear what it stops; the letters are evenly spaced (the same letter spacing in both words, set in styles.css).
+           The middle shows pause bars or a play triangle, and the disc turns gold while paused. -->
+      <button class="motion-mini" type="button" aria-describedby="motion-note">
+        <svg viewBox="-36 -36 72 72" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="mm-arc-top" d="M-24.5 0A24.5 24.5 0 0 1 24.5 0"/>
+            <path id="mm-arc-bottom" d="M-31.7 0A31.7 31.7 0 0 0 31.7 0"/>
+          </defs>
+          <circle class="mm-focus" r="21.75"/>
+          <circle class="mm-disc" r="18"/>
+          <g class="mt-a"><rect x="-6" y="-7" width="4" height="14" rx="1"/><rect x="2" y="-7" width="4" height="14" rx="1"/></g>
+          <path class="mt-b" d="M-4 -8L8 0L-4 8Z"/>
+          <text class="mm-top"><textPath href="#mm-arc-top" startOffset="50%" text-anchor="middle">PLAY/PAUSE</textPath></text>
+          <text><textPath href="#mm-arc-bottom" startOffset="50%" text-anchor="middle">ANIMATIONS</textPath></text>
+        </svg>
+        <span class="mt-label visually-hidden"><span class="mt-a">Pause animations</span><span class="mt-b">Play animations</span></span>
+      </button>
     </div>
   </header>
 
