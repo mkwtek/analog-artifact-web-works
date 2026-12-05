@@ -13,6 +13,10 @@
 --bars:linear-gradient(90deg,#d8d1c3 0 14.28%,#e8c547 0 28.57%,#58b6b1 0 42.85%,#82a64f 0 57.14%,#b65a93 0 71.43%,#c9492f 0 85.71%,#34589a 0)}
 :is(#main,dialog),:is(#main,dialog) *{box-sizing:border-box}
 #main{margin:0;font:1.0625rem/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+/* Keep the page at least one screen tall from the very first paint. The content is built by the
+   deferred scripts after the page loads, so without this the dark footer flashed right under the
+   header for a moment on every visit before the content pushed it down. */
+#main{min-height:100vh}
 :is(#main,dialog) h1,:is(#main,dialog) h2,:is(#main,dialog) h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.15;margin:0 0 .6rem}
 :is(#main,dialog) h1{font-size:clamp(2rem,5vw,3.6rem)}
 :is(#main,dialog) h2{font-size:clamp(1.5rem,3vw,2.2rem)}
