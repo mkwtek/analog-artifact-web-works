@@ -766,8 +766,8 @@
         <ol class="tuner">
           <li><span class="tuner-freq" aria-hidden="true">01</span><h3>Talk it through</h3><p>A free conversation about your goals, your audience and your budget. No jargon.</p></li>
           <li><span class="tuner-freq" aria-hidden="true">02</span><h3>Plan</h3><p>A clear scope, the right platform and a timeline you can count on.</p></li>
-          <li><span class="tuner-freq" aria-hidden="true">03</span><h3>Build</h3><p>Mobile-first and custom-built, with check-ins so you see progress along the way.</p></li>
-          <li><span class="tuner-freq" aria-hidden="true">04</span><h3>Test</h3><p>Accessibility, speed and search, on real phones, tablets and browsers.</p></li>
+          <li><span class="tuner-freq" aria-hidden="true">03</span><h3>Design rounds</h3><p>You see the work as it takes shape and tell me what to change, round by round.</p></li>
+          <li><span class="tuner-freq" aria-hidden="true">04</span><h3>Build &amp; test</h3><p>Mobile-first and custom-built, then tested for accessibility, speed and search on real phones, tablets and browsers.</p></li>
           <li><span class="tuner-freq" aria-hidden="true">05</span><h3>Launch &amp; hand off</h3><p>Go live, then training so you can run it yourself.</p></li>
           <li><span class="tuner-freq" aria-hidden="true">06</span><h3>Ongoing care</h3><p>If you choose, an ongoing support plan: updates, fixes and training, so your site keeps running at its best.</p></li>
         </ol>
@@ -811,13 +811,16 @@
                 </g>
                 <!-- Credits: roll up from below the screen and stop with the whole list showing.
                      Big VT323 lettering so the steps stay readable on a phone -->
-                <!-- TV credits: a "now showing" trailer card for the How I Work page. The steps themselves are listed in Tuning in on the home page, so the TV does not repeat them as a second list -->
+                <!-- TV credits: the same six steps, with the same names and numbers, as the Tuning in list on the home page. Keep the two in sync -->
                 <g class="hiw-credits" font-family="VT323, monospace" fill="#fff7f0">
                   <text x="142" y="126" text-anchor="middle" font-size="34" fill="#e8c547">HOW I WORK</text>
                   <text x="142" y="144" text-anchor="middle" font-size="16" letter-spacing="3">STEP BY STEP</text>
-                  <text x="142" y="180" text-anchor="middle" font-size="18" letter-spacing="2" fill="#e8c547">NOW SHOWING</text>
-                  <text x="142" y="206" text-anchor="middle" font-size="22">An example project,</text>
-                  <text x="142" y="228" text-anchor="middle" font-size="22">start to finish</text>
+                  <text x="62" y="166" font-size="22">01 Talk it through</text>
+                  <text x="62" y="185" font-size="22">02 Plan</text>
+                  <text x="62" y="204" font-size="22">03 Design rounds</text>
+                  <text x="62" y="223" font-size="22">04 Build &amp; test</text>
+                  <text x="62" y="242" font-size="22">05 Launch &amp; hand off</text>
+                  <text x="62" y="261" font-size="22">06 Ongoing care</text>
                 </g>
               </g>
               <!-- screen glare -->
@@ -891,6 +894,8 @@
               <p class="hiw-eye">How I work</p>
               <h3 class="hiw-title">See every step, from first message to launch</h3>
               <p>Curious what working together really looks like? Follow an example project from first message to launch: what I do, what you do, and samples of the questionnaires, plans and reports you'd see along the way.</p>
+              <!-- Screen readers get the steps the TV shows as real text -->
+              <ol class="visually-hidden"><li>Talk it through</li><li>Plan</li><li>Design rounds</li><li>Build &amp; test</li><li>Launch &amp; hand off</li><li>Ongoing care</li></ol>
               <a class="btn btn-primary" href="website-process.html">See how I work, step by step</a>
             </div>
           </div>
