@@ -2195,6 +2195,11 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .hiw-vcr.is-done .hiw-credits { transform: none; animation: none; }
 .hiw-vcr.is-done .hiw-static, .hiw-vcr.is-done .hiw-colorbars { opacity: 0; animation: none; }
 .hiw-vcr.is-done ~ .hiw-tape { display: none; }
+/* While animations are paused (header or hero button) or the visitor's device asks for less motion, the tape never shows.
+   Without this, the tape sat in its starting spot for a split second on load, then vanished when the script switched
+   the banner to the finished frame. CSS applies from the first paint, so there's nothing to blink. */
+.motion-paused .hiw-tape { display: none; }
+@media (prefers-reduced-motion: reduce) { .hiw-tape { display: none; } }
 
 /* The 3D VHS tape: HTML boxes in real CSS 3D (SVG can't do true perspective), laid over the drawing.
    --u is one unit of the drawing's viewBox, so the tape lines up with the drawing at any size.
