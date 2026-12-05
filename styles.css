@@ -2167,6 +2167,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .hiw-eye { font: 700 0.95rem 'Space Mono', monospace; margin: 0; color: #8f2f1c; text-transform: uppercase; letter-spacing: 0.05em; }   /* darker red than --red-text so small text passes AAA on the cream card (7.65:1) */
 .hiw .hiw-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0.2rem 0 0.6rem; line-height: 1.1; }   /* same look as an h3 or an h2 (landing pages) */
 .hiw-in p { margin: 0 0 1rem; }
+#process .hiw { margin-top: clamp(4rem, 10vw, 7rem); }   /* home page: extra room after the radio tuner steps, so they get read before the tape starts */
 .hiw-vcr { display: block; width: 100%; height: auto; }
 
 /* The scene's own timeline (12.8s in all):

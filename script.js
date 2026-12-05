@@ -955,7 +955,7 @@
 })();
 
 // ---- How I Work banner: VHS tape goes into the VCR, then the steps roll up on the TV ----
-// Plays every time the banner comes into view (scrolling down or back up) and rewinds once it's fully
+// Plays every time the banner is well into view (scrolling down or back up) and rewinds once it's fully
 // off screen, so it starts fresh next time. The green PLAY display on the VCR is a button that replays it.
 // The Pause buttons (hero and header) and "reduce motion" show the finished frame (steps on the TV) instead;
 // pausing mid-play jumps straight to that frame rather than freezing the tape halfway.
@@ -987,14 +987,21 @@
       if (e.detail && e.detail.paused && svg.classList.contains('is-playing')) finish();
     });
     if (reduce || !('IntersectionObserver' in window)) { finish(); return; }
-    new IntersectionObserver(function (entries) {
+    // Start only once the whole drawing, including the tape waiting at the very bottom, is up out of the bottom
+    // 15% of the window, so people finish reading the section above and see the tape from its first move.
+    // (If the drawing is taller than the window, start once its top reaches the top 15% instead.)
+    // Rewind only when it's completely off screen, so it never jumps while still visible.
+    var steps = [];
+    for (var i = 0; i <= 20; i++) steps.push(i / 20);   // check often as it scrolls through
+    new IntersectionObserver(function (entries) {   // watches the window minus its bottom 15%
       entries.forEach(function (e) {
-        if (e.intersectionRatio >= 0.5) {
-          if (!svg.classList.contains('is-playing') && !svg.classList.contains('is-done')) play();
-        } else if (!e.isIntersecting) {
-          rewind();   // fully off screen: rewind for next time
-        }
+        var r = e.boundingClientRect, h = window.innerHeight;
+        var inPlace = e.intersectionRatio > 0.99 || (r.height > h * 0.85 && r.top <= h * 0.15);
+        if (inPlace && !svg.classList.contains('is-playing') && !svg.classList.contains('is-done')) play();
       });
-    }, { threshold: [0, 0.5] }).observe(svg);
+    }, { threshold: steps, rootMargin: '0px 0px -15% 0px' }).observe(svg);
+    new IntersectionObserver(function (entries) {   // the whole window
+      entries.forEach(function (e) { if (!e.isIntersecting) rewind(); });
+    }, { threshold: [0] }).observe(svg);
   });
 })();
