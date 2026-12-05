@@ -1909,6 +1909,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
   box-shadow: var(--shadow); border-top-color: var(--gold);
 }
 .legal-box h3 { font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.25; }
+@media (max-width: 22em) { .legal-box h3 { min-width: 0; hyphens: auto; overflow-wrap: break-word; } }   /* large text on small phones: "Accessibility" is wider than the space beside the badge. min-width: 0 lets the heading shrink in its row, and the long word hyphenates instead of running off the screen */
 .legal-list { margin: 1rem 0 1.25rem; padding-left: 1.25rem; display: grid; gap: 0.6rem; }
 .legal-list li::marker { color: var(--red-text); }
 .legal-note { margin: 0; font-size: 0.95rem; color: var(--ink-soft); font-style: italic; }
@@ -2215,7 +2216,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 /* ---------- FAQ: native expand and collapse (keyboard and screen reader friendly), each question with a TV channel knob
    that clicks round when it opens ---------- */
 .faq-wrap { max-width: 52rem; }
-.faq-list { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+.faq-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 1.5rem; }   /* minmax(0, 1fr): the column never grows past the screen, so one wide answer (like the price table) can't push every question off a small phone at large text sizes */
 .faq { background: var(--white-warm); border: 3px solid var(--ink); border-radius: 0.9rem; box-shadow: 5px 5px 0 var(--ink); }
 .faq summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem;
@@ -2477,7 +2478,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .site-footer { color: var(--paper); border-top: 3px solid var(--paper); padding: 2.5rem 0; text-align: center; background: var(--ink); }
 .footer-brand { font-family: var(--font-display); font-size: 1.8rem; line-height: 1.15; margin-bottom: 0.4rem; }   /* "Analog Artifact" over "Web Works"; still well under the "Analog soul" logo below */
 .footer-small { font-size: 0.875rem; color: #cfc6b6; margin: 0; }
-.pnw-badge { display: block; width: 12rem; height: auto; margin: 0 auto 1rem; }
+.pnw-badge { display: block; width: 12rem; max-width: 100%; height: auto; margin: 0 auto 1rem; }   /* max-width: never wider than the footer on a small phone with large text */
 /* Ferry crosses the Sound; holds still mid-water for reduced motion */
 .ferry { transform-box: view-box; transform: translateX(100px); }
 @media (prefers-reduced-motion: no-preference) { .ferry { animation: ferry-cross 22s linear infinite; } }
@@ -2818,6 +2819,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 }
 
 .read-more { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.1rem; font-weight: 700; white-space: nowrap; }
+@media (max-width: 22em) { .read-more { white-space: normal; } }   /* large text on small phones: let "Read more in the FAQ" wrap instead of running off the screen */
 
 /* About: the line that ties the shop to the web work, set apart */
 .pull-line { margin: 1.5rem 0; padding: 0.9rem 1.2rem; border-left: 8px solid var(--gold); background: var(--white-warm); border-radius: 0 var(--radius) var(--radius) 0;
