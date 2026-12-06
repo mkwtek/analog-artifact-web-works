@@ -12,11 +12,11 @@
   <link rel="preload" href="fonts/pirata-one-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/new-rocker-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-mono-normal-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=305">
+  <link rel="stylesheet" href="styles.css?v=306">
   <!-- Pause setting saved from any page (the round header button): applied before the page draws, so nothing moves first -->
   <script>try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
   <!-- Styles for the process flow chart and its sample pop-ups, scoped so they never touch the header or footer -->
-  <link rel="stylesheet" href="process/process.css?v=3">
+  <link rel="stylesheet" href="process/process.css?v=4">
 </head>
 <body class="landing" data-v="b">
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="letterpress" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.75" result="speck"/><feComposite in="SourceGraphic" in2="speck" operator="in" result="inked"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="inked" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -24,7 +24,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./#top" aria-label="Analog Artifact Web Works, back to top">
+      <a class="brand" href="./#top" aria-label="Analog Artifact Web Works, home">
         <svg class="brand-tv" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
           <path d="M24 14 14 3M40 14 51 4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
           <rect x="4" y="14" width="56" height="38" rx="9" fill="var(--walnut)" stroke="currentColor" stroke-width="4"/>
@@ -43,6 +43,8 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
+          <!-- Home: a visible way back to the home page from every page but the home page itself (the logo goes there too, but many visitors don't know logos are links) -->
+          <li><a href="./">Home</a></li>
           <li><a href="./#services">Services</a></li>
           <li><a href="./#work">Projects</a></li>
           <li><a href="./#why">Under <span class="nav-the">the </span>Hood</a></li>
@@ -90,9 +92,9 @@
     <div class="wrap"><p class="footer-small">Custom-built. Tested on real devices. &copy; 2026 Analog Artifact Web Works</p></div>
   </footer>
   <script src="script.js?v=85" defer></script>
-  <script src="process/common.js?v=1" defer></script>
+  <script src="process/common.js?v=2" defer></script>
   <script src="process/journey.js?v=1" defer></script>
-  <script src="process/samples.js?v=1" defer></script>
+  <script src="process/samples.js?v=2" defer></script>
   <script src="process/flow.js?v=1" defer></script>
 </body>
 </html>

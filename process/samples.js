@@ -160,12 +160,13 @@ ${tbl('Receipts',['Date','What','Cost','Type'],RCPT)}
 const popDlg=document.createElement('dialog');
 popDlg.className='orgdlg';popDlg.setAttribute('aria-labelledby','pop-h');
 document.body.append(popDlg);
-// Clicking Close, or the dark area outside the window, closes it
-popDlg.addEventListener('click',e=>{if(e.target===popDlg||e.target.closest('.dlgclose button'))popDlg.close()});
+// Clicking Close (the X in the top corner or the button at the bottom), or the dark area outside the window, closes it
+popDlg.addEventListener('click',e=>{if(e.target===popDlg||e.target.closest('.dlgclose button,.dlgx button'))popDlg.close()});
 document.addEventListener('click',e=>{const sm=e.target.closest('summary');const ph=sm&&sm.parentElement.querySelector('[data-pop]');if(!ph)return;
 e.preventDefault();const pk=ph.dataset.pop;
+// The X sits first so it's in the top corner; it stays in view while a long pop-up scrolls (see .dlgx in process.css)
 // Pop-up title: from samples.js, or made from the link text ("See a sample plan" becomes "Sample plan")
-const [t,body]=POP[pk]||[sm.textContent.replace(/^See (an? )?/,'').replace(/^sample of the questions/,'sample questions').replace(/^./,c=>c.toUpperCase()),POPX[pk]];popDlg.innerHTML=`<h2 id="pop-h" tabindex="-1">${t}</h2>${body()}<p class="dlgclose"><button type="button" class="btn">Close</button></p>`;popDlg.showModal();
+const [t,body]=POP[pk]||[sm.textContent.replace(/^See (an? )?/,'').replace(/^sample of the questions/,'sample questions').replace(/^./,c=>c.toUpperCase()),POPX[pk]];popDlg.innerHTML=`<p class="dlgx"><button type="button" aria-label="Close">&times;</button></p><h2 id="pop-h" tabindex="-1">${t}</h2>${body()}<p class="dlgclose"><button type="button" class="btn">Close</button></p>`;popDlg.showModal();
 // Start at the top: put keyboard focus on the title (not the Close button at the bottom) and scroll up
 popDlg.querySelector('#pop-h').focus();popDlg.scrollTop=0});
 // When "Add a sample job" adds a row, update the Jobs and Kept totals to match

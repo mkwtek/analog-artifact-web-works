@@ -12,7 +12,7 @@
   <link rel="preload" href="fonts/pirata-one-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/new-rocker-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-mono-normal-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=305">
+  <link rel="stylesheet" href="styles.css?v=306">
   <!-- Pause setting saved from any page (the round header button): applied before the page draws, so nothing moves first -->
   <script>try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
 </head>
@@ -22,7 +22,7 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./#top" aria-label="Analog Artifact Web Works, back to top">
+      <a class="brand" href="./#top" aria-label="Analog Artifact Web Works, home">
         <svg class="brand-tv" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
           <path d="M24 14 14 3M40 14 51 4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
           <rect x="4" y="14" width="56" height="38" rx="9" fill="var(--walnut)" stroke="currentColor" stroke-width="4"/>
@@ -41,6 +41,8 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
+          <!-- Home: a visible way back to the home page from every page but the home page itself (the logo goes there too, but many visitors don't know logos are links) -->
+          <li><a href="./">Home</a></li>
           <li><a href="./#services">Services</a></li>
           <li><a href="./#work">Projects</a></li>
           <li><a href="./#why">Under <span class="nav-the">the </span>Hood</a></li>

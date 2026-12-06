@@ -165,8 +165,15 @@ dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
 :is(#main,dialog) .org.h .org-dbas li::before{left:calc(50% - 1.5px);top:calc(-1.3rem - 2px);width:0;height:1.3rem;border-top:0;border-left:3px dashed var(--ink)}
 :is(#main,dialog) .org.h .org-dbas li::after{display:none}
 :is(#main,dialog) .orgdlg{max-width:52rem}
-:is(#main,dialog) .orgdlg h2{text-align:center}
+:is(#main,dialog) .orgdlg h2{text-align:center;padding:0 3rem}   /* side padding: a long title never runs under the Close X */
 :is(#main,dialog) .dlgclose{text-align:center;margin:1rem 0 0}
+/* Close X in the top right corner of every pop-up (the Close button at the bottom stays too).
+   Sticky, so it stays in view while a long pop-up scrolls. The holder is 0 tall, so the X takes no room
+   and the title isn't pushed down (see .orgdlg h2 for the title's side padding).
+   Round 2.75rem (44px) button, ink on cream (AAA), same border as the other buttons. */
+dialog .dlgx{position:sticky;top:0;z-index:2;height:0;margin:0;display:flex;justify-content:flex-end}
+:is(#main,dialog) .dlgx button{width:2.75rem;height:2.75rem;min-height:0;padding:0;border-radius:50%;font-size:1.6rem;line-height:1;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+:is(#main,dialog) .dlgx button:hover{background:var(--gold)}
 :is(#main,dialog) .org .note b{display:inline;margin:0}
 @media(max-width:34rem){:is(#main,dialog) .orgdlg{padding:.75rem}
 :is(#main,dialog) .org.h .org-dbas{gap:.35rem}
@@ -200,6 +207,9 @@ html{scroll-behavior:smooth}
 :is(#main,dialog) .jump span{font-weight:700}
 :is(#main,dialog) .stage{scroll-margin-top:1rem;text-align:center;padding-top:1rem}
 :is(#main,dialog) .stage>h2{margin:1.5rem 0 .3rem}
+/* When the cards come right after a phase banner (Getting started, Build), leave the same 1rem gap the other phases
+   have under their intro line, so the banner's shadow doesn't touch the first card */
+:is(#main,dialog) .stage>h2+.chain{margin-top:1rem}
 :is(#main,dialog) .sub{max-width:36rem;margin:0 auto 1rem}
 :is(#main,dialog) .chain{list-style:none;padding:0;margin:0 auto;max-width:40rem;text-align:left}
 :is(#main,dialog) .node{position:relative;padding-bottom:3rem}

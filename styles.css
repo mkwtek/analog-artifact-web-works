@@ -276,10 +276,12 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
   display: inline-block; padding: 0.55rem 0.45rem; border-radius: 999px;   /* snug enough that the full menu, the logo and the Pause button share one row */
   color: var(--ink); font-size: 1.03rem; font-weight: 600; text-decoration: none;   /* a touch smaller than body text, so the full menu fits within the page width */
 }
-/* wide screens: no room for "Home" in the menu (the logo already links home), so it's hidden from view but still in
-   the menu for keyboard and screen reader users; when it gets keyboard focus it shows as a tab just under the menu */
+/* Home page, wide screens: its "Home" item (back to top) is hidden from view but still in the menu for keyboard and
+   screen reader users; when it gets keyboard focus it shows as a tab just under the menu. The other 9 pages show a
+   plain visible "Home" link first in the menu. The Menu button takes over below 75em (1200px at normal text size;
+   it was 71em before that Home link was added 12/05/26) so the full menu, logo and Pause button still fit one row. */
 .nav-home { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (min-width: 71.01em) {
+@media (min-width: 75.01em) {
   .nav-home:focus-within { width: auto; height: auto; overflow: visible; clip: auto; top: calc(100% + 0.9rem); }
   .nav-home:focus-within a { background: var(--paper); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
 }
@@ -288,7 +290,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .site-nav .nav-cta:hover { background: var(--red-text); }
 /* "Under the Hood" shortens to "Under Hood" on narrower desktop windows, just before the Menu button takes over;
    screen readers still hear "the", and the phone menu always shows the full name */
-@media (min-width: 71.01em) and (max-width: 73em) { .nav-the { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (min-width: 75.01em) and (max-width: 77em) { .nav-the { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 .nav-toggle {
   display: none; align-items: center; gap: 0.5rem;
   min-height: 2.75rem; padding: 0.4rem 0.9rem;
@@ -319,7 +321,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .motion-mini:focus-visible .mm-focus { visibility: visible; }
 .site-nav { margin-left: auto; }
 @media (prefers-reduced-motion: reduce) { .motion-mini { display: none; } }   /* nothing moves, so there's nothing to pause */
-@media (max-width: 71em) {
+@media (max-width: 75em) {
   .nav-home { position: static; width: auto; height: auto; overflow: visible; clip: auto; }   /* in the dropdown menu, a plain "Home" link at the top */
   .nav-toggle { display: inline-flex; order: 1; }
   .header-inner { gap: 0.5rem; }
@@ -361,7 +363,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
   background: var(--bars); border-block: 2px solid var(--ink);
 }
 /* Phone menu open: the color-bar stripe drops to the bottom of the menu */
-@media (max-width: 71em) {
+@media (max-width: 75em) {
   .site-nav.is-open { border-bottom: 0; }
   .site-nav.is-open::after {
     content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 0.5rem;
@@ -369,7 +371,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
   }
   .site-header:has(.site-nav.is-open)::after { display: none; }
 }
-/* menu labels and the brand stay on one line; below 71em the Menu button takes over (the full menu, with "Under Hood", needs about 70.9em) */
+/* menu labels and the brand stay on one line; below 75em the Menu button takes over (on the 9 pages with the visible Home link, the full menu with "Under Hood" needs about 72.5em) */
 .site-nav a, .brand-name { white-space: nowrap; }
 /* Large text on small phones (narrower than 18.5em, e.g. 20px text on a 320px phone): the name wraps onto two lines
    and the round pause button is a little smaller, so the name never runs under the button. Below 15em (24px text on a
@@ -1567,10 +1569,15 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .dial-ch {
   width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem;   /* 40px tap targets (well over the 24px WCAG minimum); the dial is 13.75rem so neighbors don't overlap */
   transform: rotate(var(--a)) translateY(-38cqi) rotate(calc(var(--a) * -1));
-  background: #1c1a18; border: 0; color: #f4ebd9; font-size: 1.05rem; text-shadow: 0 1px 0 #000;   /* same as the bezel, so contrast checkers see the real backdrop */
+  background: transparent; border: 0; color: #f4ebd9; font-size: 1.05rem; text-shadow: 0 1px 0 #000;
 }
-.dial-ch:hover, .dial-ch:active { background: #3a3631; color: #fff; }
-.dial-ch[aria-checked="true"] { background: #1c1a18; box-shadow: none; color: var(--gold); text-decoration: underline 2px; text-underline-offset: 3px; }
+/* No fill of its own: the 40px button is wider than the black band it sits in (about 37px between the silver ring and
+   the knob), so a filled circle poked out over both rings (fixed 12/05/26). The number sits right on the bezel plate
+   (#1c1a18), which is the real backdrop for contrast. */
+/* Hover/tap: a lighter circle drawn smaller than the button (7.8cqi radius = 15.6 of the dial's 200 units; the band
+   leaves 16.5), so it always fits inside the black band at any dial size */
+.dial-ch:hover, .dial-ch:active { background: radial-gradient(circle 7.8cqi, #3a3631 97%, transparent 100%); color: #fff; }
+.dial-ch[aria-checked="true"] { background: transparent; box-shadow: none; color: var(--gold); text-decoration: underline 2px; text-underline-offset: 3px; }
 .dial-ch:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
 .dial-ch { font-size: 7.5cqi; }
 .check-note { max-width: 46rem; margin: 0.9rem 0 0; font-size: 0.875rem; font-style: normal; color: var(--ink-soft); }   /* under the box, so the box holds just the offer */
