@@ -9,9 +9,12 @@
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (toggle && nav) {
+    var label = toggle.querySelector('.nav-toggle-label');
+    // Open or close the menu. The button's lines turn into an X (styles.css) and its word reads "Close" while open
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      if (label) label.textContent = open ? 'Close' : 'Menu';
     };
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');

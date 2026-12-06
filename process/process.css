@@ -114,8 +114,9 @@ dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
 :is(#main,dialog) .pri.lo{background:#dcd6f2}
 :is(#main,dialog) .pri.keep,:is(#main,dialog) .pri.ok{background:#cfe8b5}
 :is(#main,dialog) .pri.rep{background:#b9dfe0}
-:is(#main,dialog) .quote h4{margin:.8rem 0 .2rem}
-:is(#main,dialog) .quote ul{margin:0;padding-left:1.2rem}
+/* Sample price quote. Named price-quote, not quote: the site's testimonial cards use .quote, which added a big red quotation mark here (fixed 12/05/26) */
+:is(#main,dialog) .price-quote h4{margin:.8rem 0 .2rem}
+:is(#main,dialog) .price-quote ul{margin:0;padding-left:1.2rem}
 :is(#main,dialog) .qf{border-top:2px dashed var(--ink);padding-top:.6rem;margin:.8rem 0 0}
 :is(#main,dialog) .ba2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.8rem}
 :is(#main,dialog) .ba2 figure{margin:0}
@@ -164,8 +165,12 @@ dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
 :is(#main,dialog) .org.h .org-dbas li{margin:0;text-align:center}
 :is(#main,dialog) .org.h .org-dbas li::before{left:calc(50% - 1.5px);top:calc(-1.3rem - 2px);width:0;height:1.3rem;border-top:0;border-left:3px dashed var(--ink)}
 :is(#main,dialog) .org.h .org-dbas li::after{display:none}
+/* Note: ":is(#main,dialog) .orgdlg" only matches an .orgdlg INSIDE a dialog, and the pop-up is itself the dialog, so this
+   width (and the phone padding further down) has never applied. Left off on purpose (owner, 12/05/26: keep today's widths). */
 :is(#main,dialog) .orgdlg{max-width:52rem}
-:is(#main,dialog) .orgdlg h2{text-align:center;padding:0 3rem}   /* side padding: a long title never runs under the Close X */
+/* Pop-up title: centered, with side padding so a long title never runs under the Close X.
+   Written as :is(#main,dialog).orgdlg (no space) so it matches the pop-up itself and outranks the general h2 rule (fixed 12/05/26) */
+:is(#main,dialog).orgdlg h2{text-align:center;padding:0 3rem}
 :is(#main,dialog) .dlgclose{text-align:center;margin:1rem 0 0}
 /* Close X in the top right corner of every pop-up (the Close button at the bottom stays too).
    Sticky, so it stays in view while a long pop-up scrolls. The holder is 0 tall, so the X takes no room
@@ -180,7 +185,7 @@ dialog .dlgx{position:sticky;top:0;z-index:2;height:0;margin:0;display:flex;just
 :is(#main,dialog) .org.h .org-dbas li{padding:.45rem .3rem;overflow-wrap:anywhere}
 :is(#main,dialog) .org.h .org-dbas b{font-size:.95rem}
 :is(#main,dialog) .org.h .org-top{padding:.6rem .7rem}
-:is(#main,dialog) .orgdlg h2{font-size:1.4rem}}
+:is(#main,dialog).orgdlg h2{font-size:1.4rem}}   /* smaller title on phones */
 :is(#main,dialog) .log caption{text-align:left;font-weight:700;padding:.4rem 0}
 :is(#main,dialog) .logjobs{margin-bottom:1rem}
 :is(#main,dialog) .log .sum{margin-top:1rem}

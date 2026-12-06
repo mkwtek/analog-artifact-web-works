@@ -304,6 +304,16 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .nav-toggle-bars::before, .nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
 .nav-toggle-bars::before { top: -6px; }
 .nav-toggle-bars::after { top: 6px; }
+/* Menu open: the three lines turn into an X (the middle line fades, the top and bottom lines turn and meet), and the
+   word "Menu" changes to "Close" (script.js). A quick 0.2s turn; instant while animations are paused or the device asks
+   for less motion. */
+.nav-toggle-bars { transition: background-color 0.2s; }
+.nav-toggle-bars::before, .nav-toggle-bars::after { transition: top 0.2s, transform 0.2s; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars { background-color: transparent; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { top: 0; transform: rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { top: 0; transform: rotate(-45deg); }
+.motion-paused .nav-toggle-bars, .motion-paused .nav-toggle-bars::before, .motion-paused .nav-toggle-bars::after { transition: none; }
+@media (prefers-reduced-motion: reduce) { .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after { transition: none; } }
 /* the round pause/play button in the header, at the right end of the menu on wide screens and just left of the Menu
    button on phones. "PLAY/PAUSE" curves over the top of the circle and "ANIMATIONS" under it, so nobody has to guess
    whether it stops audio, video or one part of the page. The whole 4.5rem square is the tap target, and it's sized

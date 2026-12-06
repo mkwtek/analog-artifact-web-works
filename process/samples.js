@@ -52,7 +52,7 @@ ${find('rep','The rotating photo slider','Five full-screen photos rotate on the 
 </ol></div>`;
 
 // Quote built from the site review, shown in the pop-up
-const QUOTE=()=>`<div class="slip quote">
+const QUOTE=()=>`<div class="slip price-quote">
 <p>Based on the site review. Each line has its own price, so you can approve all of it or just part.</p>
 <h4>Fix first</h4><ul><li>Repair the contact form and test it on phones and computers</li><li>Turn the phone number into real text that calls when tapped</li><li>Darken the light gray text to pass accessibility guidelines</li></ul>
 <h4>Fix soon</h4><ul><li>Resize and compress the home page photos</li><li>Fix or remove the 6 broken links</li><li>Write descriptions for 14 photos</li></ul>
