@@ -251,17 +251,22 @@ html{scroll-behavior:smooth}
 :is(#main,dialog) .lane .node:last-child::before,:is(#main,dialog) .lane .node:last-child::after{display:none}
 :is(#main,dialog) .end{font-weight:700;margin:1rem 0 0;font-size:1rem}
 :is(#main,dialog) .join{height:3rem;position:relative}
-:is(#main,dialog) .join::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--ink)}
+/* The paths flow back together into "Design, in rounds": a line and arrowhead, the same as every other connector.
+   Desktop only: on phones the boxes stack, the last one is "Fixes" (which skips design), so it's hidden there (see below). */
+:is(#main,dialog) .join::before{content:"";position:absolute;left:50%;top:0;bottom:.3rem;width:4px;margin-left:-2px;background:var(--ink)}
+:is(#main,dialog) .join::after{content:"";position:absolute;left:50%;bottom:0;margin-left:-9px;border:9px solid #0000;border-top:11px solid var(--ink);border-bottom:0}
 :is(#main,dialog) .outro{padding-top:2rem;text-align:left;max-width:44rem;margin:auto}
 :is(#main,dialog) .outro p:first-child{text-align:left}
 @media(max-width:34rem){:is(#main,dialog) .lane{padding:.7rem}
 :is(#main,dialog) .card{padding:.9rem}}
 @media(max-width:52rem){:is(#main,dialog) .split{grid-template-columns:minmax(0,1fr);padding-top:0}
-:is(#main,dialog) .split::before,:is(#main,dialog) .lane::before{display:none}
+:is(#main,dialog) .split::before,:is(#main,dialog) .lane::before,:is(#main,dialog) .join{display:none}   /* phones: no connector lines around the stacked path boxes; each box ends by saying where it goes next */
 :is(#main,dialog) .lane{margin-bottom:.5rem}
 :is(#main,dialog) .dec span{padding:1rem 2.4rem;font-size:1.3rem}}
 :is(#main,dialog) .anim .node,:is(#main,dialog) .anim .dec,:is(#main,dialog) .anim .lane>h2{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
-:is(#main,dialog) .anim .in{opacity:1;transform:none}
+/* Slid in. Lists the same three kinds as the rule above, so it outranks it. It used to be just ".anim .in", which lost
+   to ".anim .lane>h2", so the three path titles never showed while animations were on (fixed 12/05/26). */
+:is(#main,dialog) .anim :is(.node,.dec,.lane>h2).in{opacity:1;transform:none}
 /* While animations are paused (the round header button), cards don't slide in: they're all simply there.
    Also covers pausing partway down the page, since this rule wins over the hidden starting state. */
 .motion-paused :is(#main,dialog) .anim :is(.node,.dec,.lane>h2){opacity:1;transform:none;transition:none}
