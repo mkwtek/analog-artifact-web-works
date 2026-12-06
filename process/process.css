@@ -172,7 +172,8 @@ dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
    Written as :is(#main,dialog).orgdlg (no space) so it matches the pop-up itself and outranks the general h2 rule (fixed 12/05/26) */
 :is(#main,dialog).orgdlg h2{text-align:center;padding:0 3rem}
 :is(#main,dialog) .dlgclose{text-align:center;margin:1rem 0 0}
-/* Close X in the top right corner of every pop-up (the Close button at the bottom stays too).
+/* Close X in the top right corner of the sample pop-ups (the Close button at the bottom stays too). The picture
+   enlarger doesn't get one: it's a single short picture, and the X covered part of it (owner, 12/05/26).
    Sticky, so it stays in view while a long pop-up scrolls. The holder is 0 tall, so the X takes no room
    and the title isn't pushed down (see .orgdlg h2 for the title's side padding).
    Round 2.75rem (44px) button, ink on cream (AAA), same border as the other buttons. */

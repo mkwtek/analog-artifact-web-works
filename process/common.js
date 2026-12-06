@@ -39,8 +39,9 @@ const NAMES=`<h2>The names for this way of working</h2><p><b>Agile</b> is a way 
 const FOOT='<p class="note">Sample project: Hub City Shine, a concept for a mobile car wash. Still in progress, and the logos and graphics shown are mockups, not finished art.</p>';
 const bar=n=>document.body.insertAdjacentHTML('afterbegin',`<div class="bar"><span>Mockup ${n}</span><a href="index.html">All mockups and survey</a></div>`);
 // Screenshot enlarger and comparison sliders, using native dialog and range controls so the keyboard works.
-// The enlarger has a Close X in the top corner and a Close button under the picture.
-// On open, focus goes to the window itself (not the X), so tapping a picture doesn't light up the X's keyboard ring;
-// Tab still reaches the X and Close. Same idea as the sample pop-ups, which focus their title.
-document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;let d=document.querySelector('dialog')||document.body.appendChild(document.createElement('dialog'));d.setAttribute('aria-label',b.dataset.name);d.innerHTML='<form method="dialog" class="dlgx"><button aria-label="Close">&times;</button></form>'+im(b.dataset.zoom,b.dataset.name+' mockup')+'<form method="dialog"><button>Close</button></form>';d.tabIndex=-1;d.showModal();d.focus();d.scrollTop=0});
+// The enlarger is one short picture, so it has just a centered Close button under it (no corner X, which covered part of
+// the picture; owner 12/05/26). Escape and the dark area outside also close it.
+// On open, focus goes to the window itself, so tapping a picture doesn't light up a keyboard ring; Tab reaches Close.
+// Same idea as the sample pop-ups, which focus their title.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;let d=document.querySelector('dialog')||document.body.appendChild(document.createElement('dialog'));d.setAttribute('aria-label',b.dataset.name);d.innerHTML=im(b.dataset.zoom,b.dataset.name+' mockup')+'<form method="dialog" class="dlgclose"><button>Close</button></form>';d.tabIndex=-1;d.showModal();d.focus();d.scrollTop=0});
 document.addEventListener('input',e=>{const c=e.target.closest('.cmp');if(c&&e.target.type==='range')c.querySelector('.ba').style.setProperty('--x',e.target.value+'%')});
