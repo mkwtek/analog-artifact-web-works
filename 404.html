@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- Page not found (404). The server shows this for any address that doesn't exist (ErrorDocument in .htaccess).
+     It can be shown at ANY address, even deep ones like /a/b/c, so every file and link here starts with "/" (the site root),
+     never a relative path. Not in sitemap.xml on purpose. Reuses the How I Work banner's TV, VCR and tape (styles.css,
+     script.js) with its own TV message and tape labels. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Analog Artifact Web Works</title>
+  <meta name="description" content="This page isn't here. Head back to the Analog Artifact Web Works home page.">
+  <!-- Error page: keep it out of search results -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/dm-sans-normal-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/shrikhand-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/pirata-one-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/new-rocker-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/space-mono-normal-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=307">
+  <!-- Pause setting saved from any page (the round header button): applied before the page draws, so nothing moves first -->
+  <script>try{if(localStorage.getItem("motion")==="paused")document.documentElement.classList.add("motion-paused")}catch(e){}</script>
+</head>
+<body class="landing">
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="letterpress" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.75" result="speck"/><feComposite in="SourceGraphic" in2="speck" operator="in" result="inked"/><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="inked" in2="w" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/#top" aria-label="Analog Artifact Web Works, home">
+        <svg class="brand-tv" viewBox="0 0 64 56" aria-hidden="true" focusable="false">
+          <path d="M24 14 14 3M40 14 51 4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <rect x="4" y="14" width="56" height="38" rx="9" fill="var(--walnut)" stroke="currentColor" stroke-width="4"/>
+          <rect x="10" y="20" width="32" height="26" rx="5" fill="var(--ink)"/>
+          <g clip-path="inset(0 round 4px)">
+            <rect x="12" y="22" width="4" height="22" fill="var(--bar-gray)"/><rect x="16" y="22" width="4" height="22" fill="var(--bar-yellow)"/><rect x="20" y="22" width="4" height="22" fill="var(--bar-cyan)"/><rect x="24" y="22" width="4" height="22" fill="var(--bar-green)"/><rect x="28" y="22" width="4" height="22" fill="var(--bar-magenta)"/><rect x="32" y="22" width="4" height="22" fill="var(--bar-red)"/><rect x="36" y="22" width="4" height="22" fill="var(--bar-blue)"/>
+          </g>
+          <circle cx="51" cy="27" r="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="51" cy="39" r="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/>
+        </svg>
+        <span class="brand-name">Analog <span class="brand-l2">Artifact</span> <span class="brand-sub">Web Works</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <!-- Home: a visible way back to the home page from every page but the home page itself (the logo goes there too, but many visitors don't know logos are links) -->
+          <li><a href="/">Home</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#work">Projects</a></li>
+          <li><a href="/#why">Under <span class="nav-the">the </span>Hood</a></li>
+          <li><a href="/#accessibility">Accessibility</a></li>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/#how">Build</a></li>
+          <li><a href="/#process">Process</a></li>
+          <li><a href="/#faq">FAQ</a></li>
+          <li><a class="nav-cta" href="/#contact">Start a project</a></li>
+        </ul>
+      </nav>
+      <p class="visually-hidden" id="motion-note">Nonstop motion can distract some people or even make them feel sick. Accessibility guidelines say visitors need a way to stop it, so here's the off switch.</p>
+      <!-- Round pause/play button for every animation on the page, always within reach in the header (same setting as the
+           button in the home page hero, remembered across pages). "PLAY/PAUSE" curves over the top of the circle and "ANIMATIONS" under the bottom, so it's
+           clear what it stops; the letters are evenly spaced (the same letter spacing in both words, set in styles.css).
+           The middle shows pause bars or a play triangle, and the disc turns gold while paused. -->
+      <button class="motion-mini" type="button" aria-describedby="motion-note">
+        <svg viewBox="-36 -36 72 72" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="mm-arc-top" d="M-24.5 0A24.5 24.5 0 0 1 24.5 0"/>
+            <path id="mm-arc-bottom" d="M-31.7 0A31.7 31.7 0 0 0 31.7 0"/>
+          </defs>
+          <circle class="mm-focus" r="21.75"/>
+          <circle class="mm-disc" r="18"/>
+          <g class="mt-a"><rect x="-6" y="-7" width="4" height="14" rx="1"/><rect x="2" y="-7" width="4" height="14" rx="1"/></g>
+          <path class="mt-b" d="M-4 -8L8 0L-4 8Z"/>
+          <text class="mm-top"><textPath href="#mm-arc-top" startOffset="50%" text-anchor="middle">PLAY/PAUSE</textPath></text>
+          <text><textPath href="#mm-arc-bottom" startOffset="50%" text-anchor="middle">ANIMATIONS</textPath></text>
+        </svg>
+        <span class="mt-label visually-hidden"><span class="mt-a">Pause animations</span><span class="mt-b">Play animations</span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section landing-hero">
+      <div class="wrap landing-wrap">
+        <!-- The How I Work banner's scene, reused: a tape labeled "Page not found" goes into the VCR, the TV flickers,
+             then rolls up a "no signal" message instead of the steps. Same classes, so the same styles and script run it. -->
+        <div class="hiw">
+          <div class="hiw-bars" aria-hidden="true"></div>
+          <div class="hiw-in">
+            <div class="hiw-box">
+            <svg class="hiw-vcr" viewBox="-4 -14 424 479" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="hiw-scr"><rect x="36" y="96" width="212" height="178" rx="14"/></clipPath>
+                <!-- TV static: a fine gray speckle -->
+                <filter id="hiw-noise"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="4"/><feColorMatrix values="0 0 0 0 .85  0 0 0 0 .82  0 0 0 0 .78  0 0 0 1.6 -.3"/></filter>
+                <clipPath id="hiw-room"><rect x="-4" y="-14" width="424" height="479" rx="14"/></clipPath>
+              </defs>
+              <!-- Back wall: medium oak wood paneling (light enough that the dark TV stands out), like a basement video room. Planks with dark grooves and a faint grain line -->
+              <g clip-path="url(#hiw-room)">
+                <rect x="-4" y="-14" width="28" height="480" fill="#976337"/><path d="M5 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M24 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="24" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M33 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M52 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="52" y="-14" width="28" height="480" fill="#976337"/><path d="M61 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M80 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="80" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M89 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M108 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="108" y="-14" width="28" height="480" fill="#976337"/><path d="M117 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M136 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="136" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M145 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M164 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="164" y="-14" width="28" height="480" fill="#976337"/><path d="M173 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M192 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="192" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M201 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M220 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="220" y="-14" width="28" height="480" fill="#976337"/><path d="M229 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M248 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="248" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M257 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M276 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="276" y="-14" width="28" height="480" fill="#976337"/><path d="M285 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M304 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="304" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M313 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M332 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="332" y="-14" width="28" height="480" fill="#976337"/><path d="M341 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M360 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="360" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M369 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M388 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="388" y="-14" width="28" height="480" fill="#976337"/><path d="M397 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M416 -14v480" stroke="#56341c" stroke-width="2.5"/><rect x="416" y="-14" width="28" height="480" fill="#8f5d34"/><path d="M425 -14c3 90-3 180 1 270s-2 100 0 210" stroke="#82522d" stroke-width="1.5" fill="none"/><path d="M444 -14v480" stroke="#56341c" stroke-width="2.5"/>
+              </g>
+              <!-- Table the setup sits on: a sturdy painted dark teal table: thick top, deep apron with a recessed panel, chunky turned legs,
+                   legs run off the bottom of the scene, so it reads as a full-height table -->
+              <g class="hiw-table"><rect x="14" y="394" width="388" height="34" fill="#10494a" stroke="#221f1b" stroke-width="3"/><rect x="30" y="402" width="356" height="18" rx="2" fill="none" stroke="#0b3637" stroke-width="2.5"/><rect x="20" y="426" width="34" height="18" fill="#14595a" stroke="#221f1b" stroke-width="3"/><rect x="16" y="443" width="42" height="11" rx="5" fill="#14595a" stroke="#221f1b" stroke-width="3"/><path d="M22 453h30l-3 30h-24z" fill="#14595a" stroke="#221f1b" stroke-width="3" stroke-linejoin="round"/><path d="M28 456v26" stroke="#2c7a7a" stroke-width="3" stroke-linecap="round"/><rect x="362" y="426" width="34" height="18" fill="#14595a" stroke="#221f1b" stroke-width="3"/><rect x="358" y="443" width="42" height="11" rx="5" fill="#14595a" stroke="#221f1b" stroke-width="3"/><path d="M364 453h30l-3 30h-24z" fill="#14595a" stroke="#221f1b" stroke-width="3" stroke-linejoin="round"/><path d="M370 456v26" stroke="#2c7a7a" stroke-width="3" stroke-linecap="round"/><rect x="2" y="376" width="412" height="22" rx="4" fill="#14595a" stroke="#221f1b" stroke-width="3"/><path d="M8 381h400" stroke="#2c7a7a" stroke-width="2.5" stroke-linecap="round"/><path d="M6 391h404" stroke="#0b3637" stroke-width="2"/></g>
+              <!-- The TV and everything on it, moved down a little so its feet are shorter -->
+              <g transform="translate(0 3)">
+              <!-- Rabbit-ear antenna: two metal rods with ball tips, on a little dome base -->
+              <path d="M160 64L96 10M172 64L244 6" stroke="#221f1b" stroke-width="7" stroke-linecap="round"/>
+              <path d="M160 64L96 10M172 64L244 6" stroke="#b9b2a6" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="96" cy="10" r="6" fill="#d8d1c3" stroke="#221f1b" stroke-width="3"/>
+              <circle cx="244" cy="6" r="6" fill="#d8d1c3" stroke="#221f1b" stroke-width="3"/>
+              <path d="M140 72a26 18 0 0 1 52 0z" fill="#4a4540" stroke="#221f1b" stroke-width="4"/>
+              <!-- TV: boxy 1980s set, charcoal plastic -->
+              <rect x="16" y="76" width="330" height="230" rx="18" fill="#221f1b"/>
+              <rect x="10" y="70" width="330" height="230" rx="18" fill="#4a4540" stroke="#221f1b" stroke-width="5"/>
+              <rect x="26" y="86" width="232" height="198" rx="18" fill="#221f1b"/>
+              <rect x="36" y="96" width="212" height="178" rx="14" fill="#121110"/>
+              <g clip-path="url(#hiw-scr)">
+                <rect class="hiw-static" x="36" y="96" width="212" height="178" filter="url(#hiw-noise)"/>
+                <g class="hiw-colorbars">
+                  <rect x="36" y="96" width="30" height="178" fill="#d8d1c3"/><rect x="66" y="96" width="30" height="178" fill="#e8c547"/><rect x="96" y="96" width="30" height="178" fill="#58b6b1"/><rect x="126" y="96" width="30" height="178" fill="#82a64f"/><rect x="156" y="96" width="30" height="178" fill="#b65a93"/><rect x="186" y="96" width="30" height="178" fill="#c9492f"/><rect x="216" y="96" width="32" height="178" fill="#34589a"/>
+                </g>
+                <!-- Credits: roll up from below the screen and stop with the whole list showing.
+                     Big VT323 lettering so the steps stay readable on a phone -->
+                <!-- TV message (in place of the steps). The text beside the TV says the same thing for screen readers -->
+                <g class="hiw-credits" font-family="VT323, monospace" fill="#fff7f0" text-anchor="middle">
+                  <text x="142" y="126" font-size="34" fill="#e8c547">NO SIGNAL</text>
+                  <text x="142" y="144" font-size="16" letter-spacing="3">ERROR 404</text>
+                  <text x="142" y="172" font-size="22">This page isn't</text>
+                  <text x="142" y="191" font-size="22">on this tape.</text>
+                  <text x="142" y="229" font-size="22">Be kind, rewind</text>
+                  <text x="142" y="248" font-size="22">and head home.</text>
+                </g>
+              </g>
+              <!-- screen glare -->
+              <path d="M46 106q8-3 18-3" stroke="#fff7f0" stroke-width="3" stroke-linecap="round" opacity=".18" fill="none"/>
+              <!-- Two tapes lying on top of the TV (real size: same as the tape going into the VCR). Hand-labeled in marker with made-up 80s movie puns about websites (no real titles or logos) -->
+              <g class="hiw-tapes-top"><rect x="214" y="34" width="118" height="18" rx="2" fill="#58b6b1" stroke="#221f1b" stroke-width="2.5"/><rect x="221" y="37" width="104" height="12" rx="1" fill="#fff7f0"/><text class="hiw-mk" x="273" y="46.6" text-anchor="middle" font-size="9.5" font-family="'Permanent Marker', cursive" fill="#221f1b" transform="rotate(-1.5 273 43)">Back to the Footer</text><rect x="220" y="52" width="118" height="18" rx="2" fill="#c9492f" stroke="#221f1b" stroke-width="2.5"/><rect x="227" y="55" width="104" height="12" rx="1" fill="#fff7f0"/><text class="hiw-mk" x="279" y="64.6" text-anchor="middle" font-size="9.5" font-family="'Permanent Marker', cursive" fill="#221f1b" transform="rotate(1 279 61)">Cache Busters</text></g>
+              <!-- control panel: two knobs, a speaker grille and the power light -->
+              <circle cx="299" cy="124" r="16" fill="#d8d1c3" stroke="#221f1b" stroke-width="4"/><path d="M299 111v13" stroke="#221f1b" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="299" cy="168" r="16" fill="#d8d1c3" stroke="#221f1b" stroke-width="4"/><path d="M290 168h13" stroke="#221f1b" stroke-width="4" stroke-linecap="round"/>
+              <path d="M282 206h34M282 218h34M282 230h34M282 242h34" stroke="#221f1b" stroke-width="4" stroke-linecap="round"/>
+              <rect x="290" y="262" width="18" height="8" rx="2" fill="#c9492f" stroke="#221f1b" stroke-width="2"/>
+              </g>
+              <!-- Three tapes standing on the table beside the TV, spines out, also hand-labeled with web puns. Hidden on phones, where the drawing is cropped in -->
+              <g class="hiw-tapes-side"><rect x="352" y="262" width="18" height="118" rx="2" fill="#e8c547" stroke="#221f1b" stroke-width="2.5"/><rect x="355" y="269" width="12" height="104" rx="1" fill="#fff7f0"/><text class="hiw-mk" x="361" y="324.4" text-anchor="middle" font-size="9.5" font-family="'Permanent Marker', cursive" fill="#221f1b" transform="rotate(89 361 321)">E.T. Phone Homepage</text><rect x="371" y="262" width="18" height="118" rx="2" fill="#b65a93" stroke="#221f1b" stroke-width="2.5"/><rect x="374" y="269" width="12" height="104" rx="1" fill="#fff7f0"/><text class="hiw-mk" x="380" y="324.4" text-anchor="middle" font-size="9.5" font-family="'Permanent Marker', cursive" fill="#221f1b" transform="rotate(91 380 321)">The Breadcrumb Club</text><rect x="390" y="262" width="18" height="118" rx="2" fill="#34589a" stroke="#221f1b" stroke-width="2.5"/><rect x="393" y="269" width="12" height="104" rx="1" fill="#fff7f0"/><text class="hiw-mk" x="399" y="324.4" text-anchor="middle" font-size="9.5" font-family="'Permanent Marker', cursive" fill="#221f1b" transform="rotate(88.5 399 321)">Fast Load Times</text></g>
+              <!-- TV feet: the set rests on top of the VCR -->
+              <rect x="50" y="302" width="40" height="14" rx="3" fill="#221f1b"/>
+              <rect x="262" y="302" width="40" height="14" rx="3" fill="#221f1b"/>
+              <!-- VCR: same width as the TV -->
+              <rect x="16" y="320" width="330" height="62" rx="8" fill="#221f1b"/>
+              <rect x="10" y="314" width="330" height="62" rx="8" fill="#2f2b28" stroke="#221f1b" stroke-width="5"/>
+              <rect x="42" y="332" width="134" height="16" rx="3" fill="#0d0c0b"/>
+              <path d="M46 340h126" stroke="#4a4540" stroke-width="2"/>
+              <rect x="220" y="328" width="80" height="24" rx="4" fill="#0d0c0b"/>
+              <text class="hiw-clock" x="260" y="346" text-anchor="middle" font-family="VT323, monospace" font-size="20" fill="#e15a3f">12:00</text>
+              <text class="hiw-play" x="260" y="346" text-anchor="middle" font-family="VT323, monospace" font-size="20" fill="#9fd07a">PLAY &#9654;</text>
+              <rect x="220" y="358" width="16" height="7" rx="2" fill="#7f7871"/><rect x="240" y="358" width="16" height="7" rx="2" fill="#7f7871"/><rect x="260" y="358" width="16" height="7" rx="2" fill="#7f7871"/><rect x="280" y="358" width="20" height="7" rx="2" fill="#c9492f"/>
+              <text x="46" y="366" font-family="'Space Mono', monospace" font-weight="700" font-size="10" fill="#d8d1c3" letter-spacing="1">VHS</text>
+            </svg>
+            <!-- VHS tape as a real 3D box (HTML + CSS 3D) so it tips back in true perspective:
+                 the front with the "How I work" sticker lies back like a road going into the distance,
+                 and the end with the marker label turns to face you before it slides into the slot -->
+            <div class="hiw-tape" aria-hidden="true">
+              <div class="hiw-t">
+                <div class="hiw-tf hiw-tf-front">
+                  <svg viewBox="0 0 118 66">
+                    <defs><clipPath id="hiw-tapewin"><rect x="25" y="31" width="68" height="24" rx="3"/></clipPath></defs>
+                    <rect x="1" y="1" width="116" height="64" rx="4" fill="#26231f" stroke="#000" stroke-width="2"/>
+                    <path d="M5 3.5h108" stroke="#57514a" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="8" y="6" width="102" height="20" rx="2" fill="#fff7f0"/>
+                    <path d="M12 10h94" stroke="#58b6b1" stroke-width="3"/>
+                    <text x="59" y="23" text-anchor="middle" font-family="Yellowtail, cursive" font-size="11.5" fill="#a63a24">Page not found</text>
+                    <rect x="23" y="29" width="72" height="28" rx="4" fill="#3a3632"/>
+                    <rect x="25" y="31" width="68" height="24" rx="3" fill="#0d0c0b"/>
+                    <g clip-path="url(#hiw-tapewin)">
+                      <circle cx="41" cy="43" r="15" fill="#5a3a26"/><circle cx="77" cy="43" r="9" fill="#5a3a26"/>
+                      <circle cx="41" cy="43" r="5" fill="#d8d1c3"/><circle cx="77" cy="43" r="5" fill="#d8d1c3"/>
+                    </g>
+                    <circle cx="6" cy="60" r="2" fill="#57514a"/><circle cx="112" cy="60" r="2" fill="#57514a"/>
+                    <path d="M7 42v14M111 42v14" stroke="#3a3632" stroke-width="3" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="hiw-tf hiw-tf-back"></div>
+                <div class="hiw-tf hiw-tf-top"></div>
+                <!-- the end that faces you as it goes in: white sticker, "Page 404" in marker -->
+                <div class="hiw-tf hiw-tf-end">
+                  <svg viewBox="0 0 118 18">
+                    <rect x="1" y="1" width="116" height="16" rx="2" fill="#26231f" stroke="#000" stroke-width="2"/>
+                    <path d="M4 4v10M7 4v10M111 4v10M114 4v10" stroke="#3a3632" stroke-width="1.5"/>
+                    <rect x="11" y="3" width="96" height="12" rx="1" fill="#fff7f0"/>
+                    <text x="59" y="12.6" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="10.5" fill="#221f1b" transform="rotate(-2 59 9)">Page 404</text>
+                  </svg>
+                </div>
+                <div class="hiw-tf hiw-tf-left"></div>
+                <div class="hiw-tf hiw-tf-right"></div>
+              </div>
+            </div>
+            <!-- The green PLAY display on the VCR doubles as a replay button (hidden while animations are paused or reduced) -->
+            <button class="hiw-replay" type="button" aria-label="Play the animation again"></button>
+            </div>
+            <div>
+              <p class="hiw-eye">Error 404</p>
+              <h1 class="hiw-title">This tape's blank</h1>
+              <p>The page you're looking for isn't here. It may have moved, or the link may have a typo. Be kind, rewind: the home page is a good place to start.</p>
+              <a class="btn btn-primary" href="/">Back to the home page</a>
+            </div>
+          </div>
+        </div>
+        <div class="landing-cta">
+          <a class="btn btn-ghost" href="/website-process.html">See how I work</a>
+          <a class="btn btn-ghost" href="/#contact">Start a project</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer landing-footer">
+    <div class="wrap"><p class="footer-small">Custom-built. Tested on real devices. &copy; 2026 Analog Artifact Web Works</p></div>
+  </footer>
+  <script src="/script.js?v=86" defer></script>
+</body>
+</html>

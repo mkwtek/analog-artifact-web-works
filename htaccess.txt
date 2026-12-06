@@ -15,6 +15,10 @@ RewriteRule ^ https://analogartifactwebworks.com%{REQUEST_URI} [L,R=301]
 # Don't let anyone browse your folders
 Options -Indexes
 
+# Show the site's own "page not found" page (404.html, the blank-tape TV) for any address that doesn't exist,
+# instead of the host's plain gray one. Added 12/05/26.
+ErrorDocument 404 /404.html
+
 # Make the site load faster on repeat visits (photos, icons and fonts are cached for a month)
 <IfModule mod_expires.c>
   ExpiresActive On
