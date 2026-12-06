@@ -2227,7 +2227,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .hiw-tape { --u: calc(100cqw / var(--vbw)); position: absolute; inset: 0; pointer-events: none;
   perspective: calc(760 * var(--u)); perspective-origin: calc((110 - var(--vbx)) * var(--u)) 30%; }   /* viewed from just above, centered on the slot, so nothing skews sideways */
 .hiw-t { position: absolute; left: calc((51 - var(--vbx)) * var(--u)); top: calc((299 - var(--vby)) * var(--u)); width: calc(118 * var(--u)); height: calc(66 * var(--u));
-  transform-style: preserve-3d; transform: translate(calc(-4 * var(--u)), calc(66 * var(--u))) rotateZ(-6deg); }   /* resting spot: held in front of the VCR, below the slot */
+  transform-style: preserve-3d; transform: translate(calc(-4 * var(--u)), calc(96 * var(--u))) rotateZ(-6deg); }   /* starting spot: low in front of the VCR, below the slot (hidden until it plays, see below) */
 .hiw-tf { position: absolute; backface-visibility: hidden; background: #1a1817; box-shadow: inset 0 0 0 calc(1.5 * var(--u)) #000; }
 .hiw-tf svg { display: block; width: 100%; height: 100%; }
 .hiw-tf-front, .hiw-tf-back { inset: 0; }
@@ -2239,7 +2239,12 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .hiw-tf-left, .hiw-tf-right { top: 0; height: 100%; width: calc(18 * var(--u)); left: calc(50 * var(--u)); }
 .hiw-tf-left { transform: rotateY(-90deg) translateZ(calc(59 * var(--u))); }
 .hiw-tf-right { transform: rotateY(90deg) translateZ(calc(59 * var(--u))); }
+/* The tape only shows while the scene plays. Before that it's hidden, so a visitor who stops scrolling just short of
+   the start point sees the TV and VCR, not a tape frozen in mid-air that looks broken (owner, 12/05/26). */
+.hiw-tape { visibility: hidden; }
+.hiw-vcr.is-playing ~ .hiw-tape { visibility: visible; }
 /* Tape motion (4.6s, slow enough to follow):
+   0-8%    fades in low, below the VCR
    0-40%   rises from below the VCR and tips back at the same time, so it never climbs past the slot: the sticker
            side lies back like a road going off into the distance, the marker-label end turns to face you,
            and the far end slips into the slot
@@ -2250,14 +2255,15 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .hiw-vcr.is-playing ~ .hiw-tape .hiw-t { animation: hiw-tape 4.6s cubic-bezier(.4, 0, .3, 1) forwards; }
 .hiw-vcr.is-playing ~ .hiw-tape { animation: hiw-tapeclip 4.6s linear forwards; }
 @keyframes hiw-tape {
-  0% { transform: translate(calc(-4 * var(--u)), calc(66 * var(--u))) rotateZ(-6deg) translateZ(0) rotateX(0); }
+  0% { transform: translate(calc(-4 * var(--u)), calc(96 * var(--u))) rotateZ(-6deg) translateZ(0) rotateX(0); }
   20% { transform: translate(calc(-2 * var(--u)), calc(40 * var(--u))) rotateZ(-3deg) translateZ(calc(8 * var(--u))) rotateX(34deg); }
   40%, 72% { transform: translate(0, 0) rotateZ(0) translateZ(calc(14 * var(--u))) rotateX(72deg); }
   97% { transform: translate(0, calc(-3 * var(--u))) rotateZ(0) translateZ(calc(-48 * var(--u))) rotateX(86deg); }
   100% { transform: translate(0, calc(-3 * var(--u))) rotateZ(0) translateZ(calc(-52 * var(--u))) rotateX(87deg); }
 }
 @keyframes hiw-tapeclip {
-  0%, 97% { clip-path: inset(calc((332 - var(--vby)) * var(--u)) 0 0 0); opacity: 1; }
+  0% { clip-path: inset(calc((332 - var(--vby)) * var(--u)) 0 0 0); opacity: 0; }
+  8%, 97% { clip-path: inset(calc((332 - var(--vby)) * var(--u)) 0 0 0); opacity: 1; }
   100% { clip-path: inset(calc((332 - var(--vby)) * var(--u)) 0 0 0); opacity: 0; }
 }
 
