@@ -40,5 +40,7 @@ const FOOT='<p class="note">Sample project: Hub City Shine, a concept for a mobi
 const bar=n=>document.body.insertAdjacentHTML('afterbegin',`<div class="bar"><span>Mockup ${n}</span><a href="index.html">All mockups and survey</a></div>`);
 // Screenshot enlarger and comparison sliders, using native dialog and range controls so the keyboard works.
 // The enlarger has a Close X in the top corner and a Close button under the picture.
-document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;let d=document.querySelector('dialog')||document.body.appendChild(document.createElement('dialog'));d.setAttribute('aria-label',b.dataset.name);d.innerHTML='<form method="dialog" class="dlgx"><button aria-label="Close">&times;</button></form>'+im(b.dataset.zoom,b.dataset.name+' mockup')+'<form method="dialog"><button>Close</button></form>';d.showModal()});
+// On open, focus goes to the window itself (not the X), so tapping a picture doesn't light up the X's keyboard ring;
+// Tab still reaches the X and Close. Same idea as the sample pop-ups, which focus their title.
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;let d=document.querySelector('dialog')||document.body.appendChild(document.createElement('dialog'));d.setAttribute('aria-label',b.dataset.name);d.innerHTML='<form method="dialog" class="dlgx"><button aria-label="Close">&times;</button></form>'+im(b.dataset.zoom,b.dataset.name+' mockup')+'<form method="dialog"><button>Close</button></form>';d.tabIndex=-1;d.showModal();d.focus();d.scrollTop=0});
 document.addEventListener('input',e=>{const c=e.target.closest('.cmp');if(c&&e.target.type==='range')c.querySelector('.ba').style.setProperty('--x',e.target.value+'%')});

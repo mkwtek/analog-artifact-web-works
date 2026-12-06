@@ -179,6 +179,11 @@ dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
 dialog .dlgx{position:sticky;top:0;z-index:2;height:0;margin:0;display:flex;justify-content:flex-end}
 :is(#main,dialog) .dlgx button{width:2.75rem;height:2.75rem;min-height:0;padding:0;border-radius:50%;font-size:1.6rem;line-height:1;display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
 :is(#main,dialog) .dlgx button:hover{background:var(--gold)}
+/* Keyboard ring on the X: drawn as two even rings (cream, then the usual dark teal) in place of the drop shadow,
+   so it's centered on the circle and the picture behind can't show through the gap (fixed 12/05/26) */
+:is(#main,dialog) .dlgx button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--cream),0 0 0 6px #14595a}
+/* The enlarger window takes focus when it opens (common.js); no ring on the window itself */
+dialog:focus{outline:none}
 :is(#main,dialog) .org .note b{display:inline;margin:0}
 @media(max-width:34rem){:is(#main,dialog) .orgdlg{padding:.75rem}
 :is(#main,dialog) .org.h .org-dbas{gap:.35rem}
