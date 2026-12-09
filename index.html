@@ -25,7 +25,7 @@
   <link rel="preload" href="fonts/pirata-one-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/new-rocker-normal-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/space-mono-normal-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=308">
+  <link rel="stylesheet" href="styles.css?v=309">
 <script>try{var d=document.documentElement,rm=matchMedia("(prefers-reduced-motion: reduce)").matches,pz=localStorage.getItem("motion")==="paused";if(pz)d.classList.add("motion-paused");if(!rm&&!pz)d.classList.add("room-intro")}catch(e){}</script>
 </head>
 <body>
@@ -295,6 +295,8 @@
           <div>
           <p class="eyebrow">Services</p>
           <h2 id="services-title">What's on the dial</h2>
+          <!-- Services intro (owner-approved 12/09/26 after mockup review): says what's offered, led by the tailor line. The original "Pick a channel" line stays right after it as the how-to for the dial. "business setup" links to its own page. Styled by .services-intro in styles.css. -->
+          <p class="services-intro"><strong>Websites tailored to fit your business.</strong> Whether you need a custom-built website or a WordPress or Shopify site set up for your business, I make it work for you. I also offer accessibility audits and fixes, speed and search tune-ups, help with existing Wix and Squarespace sites, <a href="business-setup-help-seattle.html">business setup</a>, ongoing care, and training so you can get the most out of your site.</p>
           <p class="section-lede">Pick a channel, or pick a few. Every project gets the same testing and the same straight answers.</p>
           </div>
         <div class="dial" role="radiogroup" aria-label="Channel dial: pick a service" style="--angle:27.69deg">
@@ -658,6 +660,8 @@
           <p class="pull-line">That's exactly how I work on websites. <strong>A website audit that finds errors and flags issues is like scanning for vehicle trouble codes and doing a visual inspection: it's a starting point that still needs a proper diagnosis and repair.</strong> I reproduce the problem, find the real cause, fix it instead of patching over it, then double-check and prove the repair worked.</p>
           <p>I've since built and supported websites for more than a dozen nonprofits at a web agency, led a remote web team for a global nonprofit, and run my own small online business, so I know what owners are juggling.</p>
           <p><strong class="empower">Client empowerment, not gatekeeping.</strong> As a service writer and technician, I found that one of the things customers valued most was being able to understand what was happening with their vehicles and why. For some, that meant diving into the technical details. Others just wanted a straightforward explanation in terms they could relate to. I bring that same approach to web development. I believe in explaining the work, sharing knowledge, and making sure you understand how to manage your own website. My job isn't to make myself indispensable by keeping you in the dark. It's to build something that works and give you the confidence and tools to take it from there.</p>
+          <!-- Measure twice, build once (owner-approved 12/09/26): the tailor vs off-the-rack idea. Says templates and CMS builds are fine starting points, because the owner uses them when they fit; the point is being equipped for every option. Same bold lead-in style as "Client empowerment" above, so no new CSS. -->
+          <p><strong class="empower">Measure twice, build once.</strong> Think of the difference between a suit off the rack and one made by a tailor. A department store stocks standard sizes and hopes one is close enough. A tailor starts with you, takes your measurements, and makes something that fits. I approach websites the same way: I get to know your business first, then shape the design, features and code to fit it. Sometimes that means building from scratch. Sometimes a template or a CMS like WordPress is the right starting point, and I tailor it from there. Either way, it fits your business, not just the rack.</p>
           <!-- How I work with clients (owner-approved 11/27/26): online by default for everyone; in person around Greater Seattle; elsewhere depending on travel and project size. Matches the business card line "Greater Seattle · Serving Clients Online" and the FAQ "Do you meet in person?" -->
           <p>I'm based in the Greater Seattle area and work with clients online, wherever they are. I'm happy to meet in person around Greater Seattle, and I can sometimes meet elsewhere, depending on my travel schedule and the size of the project.</p>
         </div>
@@ -977,9 +981,11 @@
           </details>
           <details class="faq"><summary>Does a custom site cost more than a template or website builder?</summary>
             <div class="faq-a">
-              <p>Up front, often yes. But a template's default design only covers the look. Out of the box, most templates aren't tuned for speed, accessibility, search or best practices. That work still has to be designed and built in, whichever platform you use. The visuals are one piece of the puzzle. What matters just as much is how browsers, screen readers and search engines read the code underneath.</p>
+              <!-- Opening changed 12/09/26 (owner-approved): was "Up front, often yes." which read like custom always costs more. Plugin, Shopify and lock-in sentences added to the long-term cost paragraph below. -->
+              <p>Not as often as you'd think. Modern tools have made custom building faster than it used to be, and my starting prices are below typical Seattle-area rates (see "How much does a website cost?" above).</p>
+              <p>A template's default design only covers the look. Out of the box, most templates aren't tuned for speed, accessibility, search or best practices. That work still has to be designed and built in, whichever platform you use. The visuals are one piece of the puzzle. What matters just as much is how browsers, screen readers and search engines read the code underneath.</p>
               <p>Think of a resume with a beautiful layout that the automated HR hiring software can't read or parse. It looks great, but it may never reach a real person for review if it's not designed to be machine friendly and readable. A website can look good to you and still turn customers away, and not show up when people search for what you offer.</p>
-              <p>There's also the long-term cost to consider. Website builders typically charge ongoing subscription fees, and extra features can mean additional monthly costs. Depending on your needs, a custom-built site can be a better investment over time, with fewer recurring platform costs and more control over what you own.</p>
+              <p>There's also the long-term cost to consider. Website builders typically charge ongoing subscription fees, and extra features can mean additional monthly costs. On a CMS like WordPress, many features come from plugins, and some need paid licenses that renew every year. Plugins also need regular updates, can break if they aren't maintained, and sometimes stop being supported altogether. On Shopify, premium themes are an extra up-front cost, and many store features come from apps with their own monthly fees. Some platforms and companies also make it hard to take your site or domain with you (see "Will I own my website and domain?"). Depending on your needs, a custom-built site can be a better investment over time, with fewer recurring platform costs and more control over what you own.</p>
               <p>That said, custom development isn't the right fit for everyone. If a website builder makes more sense for your budget and goals, I'll tell you. And if you already have a site you're happy with, I can help improve its speed, accessibility, and overall performance without starting from scratch.</p>
             </div>
           </details>
@@ -999,6 +1005,13 @@
               <p>No setup removes every risk. A custom-built store still uses a payment company like Stripe or PayPal, which has its own rules. What you can control is how much you depend on one company: your own domain, regular backups and product exports, and a developer on retainer who knows your site and can help you respond fast.</p>
               <p>It isn't always one or the other. A custom design can sit on a CMS so you can update your own pages, and I train you to manage whatever we build.</p>
               <p>The right choice depends on more than this chart: your budget, who will update the site, how you plan to grow, and the ongoing costs of hosting, plugins and upkeep. That takes a real conversation about your business, so tell me what you need and we'll work it out together.</p>
+            </div>
+          </details>
+          <!-- What do you mean by custom? (owner-approved 12/09/26): explains the tailor idea right after the builder/CMS/custom comparison. -->
+          <details class="faq" id="faq-custom"><summary>What do you mean by custom?</summary>
+            <div class="faq-a">
+              <p>Custom means the website is built around your business, not the other way around. Some sites described as custom are really templates with the colors and fonts changed.</p>
+              <p>I start by understanding what you do, who you serve, and what your website needs to accomplish. When a custom-coded site is the right fit, I build it from the code up. When WordPress or Shopify makes more sense, I'll tailor that too. Either way, the design and features are chosen for your needs, not simply because they came with a template.</p>
             </div>
           </details>
           <details class="faq"><summary>How long does a website take?</summary>
@@ -1082,7 +1095,18 @@
               <p>You should. Register your domain in your own name and keep your own accounts, so your site stays yours if we ever part ways.</p>
               <p>If you don't have a domain yet, I can help you research and buy one in your name, then connect it to your site and set it up. If you'd like that help, we'll include it in the agreed scope at the start of the project.</p>
               <p>If you bought your domain through another company or your website platform, check with them to confirm who owns it. Whether you can move your site somewhere else also depends on the platform, so that's a question for them too.</p>
-              <p>If you're having trouble choosing a platform, or you're weighing a simple hand-coded site with separate hosting instead, I can help you sort through the options.</p>
+              <p>If you're having trouble choosing a platform, or you're weighing a simple custom-coded site with separate hosting instead, I can help you sort through the options.</p>
+            </div>
+          </details>
+          <!-- Two ownership/independence answers (owner-approved 12/09/26), right after "Will I own my website?" so the three read as one group. Both say it depends on the project, since a CMS isn't always part of it. ("hand-coded" above changed to "custom-coded" the same day.) -->
+          <details class="faq" id="faq-update"><summary>Can I update my site myself?</summary>
+            <div class="faq-a">
+              <p>It depends on the direction your project takes. If you want to make your own changes, a custom design can sit on a CMS so you can edit your pages, and I'll train you to manage whatever we build. If you'd rather not touch it, a support plan covers updates for you. We'll sort out what fits before any work starts.</p>
+            </div>
+          </details>
+          <details class="faq" id="faq-not-around"><summary>What if you're not around someday?</summary>
+            <div class="faq-a">
+              <p>Your site isn't locked to me. Your domain and accounts are in your name, and I leave detailed notes in the code so another developer can pick it up. If your site runs on a CMS like WordPress, any developer who knows that platform can step in.</p>
             </div>
           </details>
           <!-- Meeting in person (added 11/27/26): same working model as the About section and hero line. Online is the default; in person is an option, not a promise. -->
