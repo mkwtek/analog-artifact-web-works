@@ -40,7 +40,7 @@ const FOOT='<p class="note">Sample project: Hub City Shine, a concept for a mobi
 const bar=n=>document.body.insertAdjacentHTML('afterbegin',`<div class="bar"><span>Mockup ${n}</span><a href="index.html">All mockups and survey</a></div>`);
 // Screenshot enlarger and comparison sliders, using native dialog and range controls so the keyboard works.
 // The enlarger is one short picture, so it has just a centered Close button under it (no corner X, which covered part of
-// the picture; owner 12/05/26). Escape and the dark area outside also close it.
+// the picture; 12/05/26). Escape and the dark area outside also close it.
 // On open, focus goes to the window itself, so tapping a picture doesn't light up a keyboard ring; Tab reaches Close.
 // Same idea as the sample pop-ups, which focus their title.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(!b)return;let d=document.querySelector('dialog')||document.body.appendChild(document.createElement('dialog'));d.setAttribute('aria-label',b.dataset.name);d.innerHTML=im(b.dataset.zoom,b.dataset.name+' mockup')+'<form method="dialog" class="dlgclose"><button>Close</button></form>';d.tabIndex=-1;d.showModal();d.focus();d.scrollTop=0});

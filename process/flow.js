@@ -12,7 +12,7 @@ const DECIDE=()=>`<div class="slip"><p>What we agree on at the start of a projec
 <h4>Check-ins</h4><p>A short video call each week to look at progress, plus texts for quick questions in between.</p></div>`;
 const MAIN0=[C('You reach out','Send me a message.','Get back to you and set up a consultation or meeting to discuss the details.',0,null,{real:1}),fromJ(0,{t:'Talk it through',y:'Tell me your idea and vision for the website, what you\'d like to change, or any other services you might need.',m:'Listen, ask questions, sort out what comes first and decide how best to accommodate your request. If something could mean more than one thing, I check what you mean before I build it.'}),C('Agree on what needs your approval','Choose which steps I can move forward on without your approval, like color palette options, font styles or how the menu is organized, and how often you want to check in.','Help you sort out which choices need your approval and which ones I can move ahead on, so the work keeps moving and nothing gets built just to be changed later.',0,DECIDE,{real:0})];
 // The three starting paths under "What do you need?" (pink, blue, green). Their titles get numbers 1 to 3 when drawn, in this order,
-// so each colored box is easy to place, even when they stack on a phone (owner, 12/05/26)
+// so each colored box is easy to place, even when they stack on a phone (12/05/26)
 const BR=[
 {id:'biz',h:'Starting a business',sub:'Company setup, responsibilities, taxes and staying organized.',p:1,law:1,n:[fromJ(1),fromJ(2),fromJ(3),fromJ(4),fromJ(5)],end:'Then on to your brand and website, if you want them.'},
 {id:'new',h:'A new website or brand',sub:'Starting fresh, or replacing what you have.',p:2,n:[fromJ(6,{t:'Logo ideas, if you need one',y:'Pick your favorite.'})],end:'On to the design rounds.'},
@@ -20,7 +20,7 @@ const BR=[
 const DESIGN=[fromJ(7,{inline:1}),fromJ(8,{inline:1}),fromJ(9,{inline:1,loop:1})];
 // Domain step adds the managed option: with a care plan I handle it all, and the accounts stay in the client's name
 const BUILD=[fromJ(11),fromJ(10),fromJ(12),fromJ(13,{m:'Set up the web address, hosting, secure connection and business email. Rather not deal with it? With a care plan, I manage it all for you, and the accounts stay in your name.'}),fromJ(14)];
-// Ongoing care leads with why care matters: a website is never done (owner's emphasis)
+// Ongoing care leads with why care matters: a website is never done
 const END=[fromJ(15),fromJ(16),fromJ(17,{opt:1}),fromJ(18,{last:1,m:'Handle updates, fixes and questions, if you choose a care plan. Depending on the plan, it can also include a set number of changes or feature requests, covered by the monthly or yearly cost.',lead:`<p><b>"A website is never done."</b> If you\'ve heard that before, it\'s true. There\'s always something to update: security fixes, bugs, and changes you don\'t control. When web browsers like Chrome and Safari update, just like the software on your phone, your website has to keep working with them, and that\'s on the site owner.</p><p>With a care plan, it\'s on me instead.</p>`})];
 const ex={7:()=>ROUGH+gallery()+FB1(),8:()=>merge()+'<br>'+compare('candy-clean','candy-chrome','Blue version','Purple version')+FB2(),9:()=>layouts()+FB3()+trail};
 // What each "See a sample" opens, spelled out so nobody mistakes it for a form to fill out
@@ -34,14 +34,14 @@ const xOf=n=>(typeof RICH!=='undefined'&&RICH[n.t])||n.x;
 // Each card lists whoever acts first. On these steps the client goes first (e.g. you reach out, then I reply).
 const YF=new Set(['You reach out','Talk it through','Look at what you have','Feature requests','Content and final graphics','Forms and integrations','Approve and launch','Marketing and social','Ongoing care']);
 const ME=n=>`<p class="me"><b>What I do:</b> ${n.m}</p>`,YOU=n=>`<p class="you"><b>What you do:</b> ${n.y}</p>`;
-// Every "See a sample" opens in the pop-up (owner approved, for consistency). Samples without their own pop-up entry
+// Every "See a sample" opens in the pop-up, for consistency. Samples without their own pop-up entry
 // in samples.js are registered here; the pop-up builds a fresh copy each time it opens, so demos always start clean.
 const POPX={};let popN=0;
 const sampleBox=n=>{const h=sx(xOf(n)());if(h.includes('data-pop='))return h;const k='x'+(popN++);POPX[k]=()=>h;return `<div data-pop="${k}"></div>`};
 const node=(n,k)=>`<li class="node ${n.opt?'opt':''}" style="--c:${PC[n.p]}"><div class="card"><div class="top">${n.opt?'<span class="tag">Optional</span>':''}</div><h3>${n.t}</h3>${n.lead?`<div class="lead">${n.lead}</div>`:''}${YF.has(n.t)?YOU(n)+ME(n):ME(n)+YOU(n)}${n.x?(n.inline?`<div class="exi">${(ex[J.findIndex(j=>j.t===n.t)]||n.x)()}</div>`:`<details><summary>${XL[n.t]||'See a sample'}</summary><div class="exi">${sampleBox(n)}</div></details>`):''}</div>${n.loop?'<p class="loop">Love it? If not, another round ↺</p>':''}</li>`;
-// Closing note: Hub City Shine is presented as a finished sample project (owner's direction), and named as the owner's own concept
+// Closing note: Hub City Shine is presented as a finished sample project, and named as my own concept
 const FOOT4='<p class="note">Hub City Shine is my own concept for a mobile car wash and detailing business that I\'m currently pitching to a client interested in starting their own mobile detailing business. It\'s shown here as a finished project, from first message to launch, to show what working with me looks like. Every project is different, and you can choose just the help you need.</p>';
-// Why this way of working (shown right under the intro, before the flow chart): the owner's reasoning, in plain English (waterfall explained, no jargon left unexplained)
+// Why this way of working (shown right under the intro, before the flow chart): my reasoning, in plain English (waterfall explained, no jargon left unexplained)
 const WHY=`<h2>Why I work this way</h2>
 <p>Most people find it hard to describe exactly what they want before they see it. Almost everyone can tell you what they don't like once it's in front of them. So I show you the work early and often, and your reactions and feedback guide what comes next.</p>
 <p>In the traditional project management style, often called <b>waterfall</b>, everything is planned at the start and you see the finished website at the end. If it isn't what you pictured, despite being the agreed-upon scope of the project, the changes come after the plan is set and the work is done. By then they cost more and take longer.</p>

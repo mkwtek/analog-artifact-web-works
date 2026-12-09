@@ -1,7 +1,7 @@
 /* How I work page (website-process.html).
    Every rule is scoped to #main (the page content) or dialog (the sample pop-ups),
    so none of it changes the site header, menu or footer that styles.css draws.
-   Generated from the approved process-page mockup (Version B, TV Colors). */
+   Built from the process-page mockup (Version B, TV Colors). */
 @font-face{font-family:Shrikhand;src:url(../fonts/shrikhand-normal-400.woff2)}
 @font-face{font-family:'DM Sans';font-weight:400 700;src:url(../fonts/dm-sans-normal-400-700.woff2)}
 @font-face{font-family:'Space Mono';src:url(../fonts/space-mono-normal-400.woff2)}
@@ -166,14 +166,14 @@ dialog img{width:100%;margin-bottom:1rem;border-radius:.4rem}
 :is(#main,dialog) .org.h .org-dbas li::before{left:calc(50% - 1.5px);top:calc(-1.3rem - 2px);width:0;height:1.3rem;border-top:0;border-left:3px dashed var(--ink)}
 :is(#main,dialog) .org.h .org-dbas li::after{display:none}
 /* Note: ":is(#main,dialog) .orgdlg" only matches an .orgdlg INSIDE a dialog, and the pop-up is itself the dialog, so this
-   width (and the phone padding further down) has never applied. Left off on purpose (owner, 12/05/26: keep today's widths). */
+   width (and the phone padding further down) has never applied. Left off on purpose (12/05/26: keep today's widths). */
 :is(#main,dialog) .orgdlg{max-width:52rem}
 /* Pop-up title: centered, with side padding so a long title never runs under the Close X.
    Written as :is(#main,dialog).orgdlg (no space) so it matches the pop-up itself and outranks the general h2 rule (fixed 12/05/26) */
 :is(#main,dialog).orgdlg h2{text-align:center;padding:0 3rem}
 :is(#main,dialog) .dlgclose{text-align:center;margin:1rem 0 0}
 /* Close X in the top right corner of the sample pop-ups (the Close button at the bottom stays too). The picture
-   enlarger doesn't get one: it's a single short picture, and the X covered part of it (owner, 12/05/26).
+   enlarger doesn't get one: it's a single short picture, and the X covered part of it (12/05/26).
    Sticky, so it stays in view while a long pop-up scrolls. The holder is 0 tall, so the X takes no room
    and the title isn't pushed down (see .orgdlg h2 for the title's side padding).
    Round 2.75rem (44px) button, ink on cream (AAA), same border as the other buttons. */

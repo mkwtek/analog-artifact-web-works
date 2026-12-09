@@ -1025,7 +1025,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 }
 /* narrower desktops: the intro pennant's point stops short of the TV */
 @media (min-width: 52.01em) and (max-width: 68em) { .lede-pennant { right: -1.2em; width: calc(100% + 3.1em); } }
-/* Hero: even out the gap between "New-school code." and the lede (owner's nudge: line down 3px, lede up 1px) */
+/* Hero: even out the gap between "New-school code." and the lede (line down 3px, lede up 1px) */
 .hero-copy > .lede { margin-top: -7px; }
 .hero-copy > .hero-tagline { margin-top: calc(4px + 8px); }
 
@@ -2242,7 +2242,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 .hiw-tf-left { transform: rotateY(-90deg) translateZ(calc(59 * var(--u))); }
 .hiw-tf-right { transform: rotateY(90deg) translateZ(calc(59 * var(--u))); }
 /* The tape only shows while the scene plays. Before that it's hidden, so a visitor who stops scrolling just short of
-   the start point sees the TV and VCR, not a tape frozen in mid-air that looks broken (owner, 12/05/26). */
+   the start point sees the TV and VCR, not a tape frozen in mid-air that looks broken (12/05/26). */
 .hiw-tape { visibility: hidden; }
 .hiw-vcr.is-playing ~ .hiw-tape { visibility: visible; }
 /* Tape motion (4.6s, slow enough to follow):
