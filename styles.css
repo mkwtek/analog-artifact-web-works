@@ -2661,8 +2661,9 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.5rem;
   background: var(--bars); border-bottom: 2px solid #000;
 }
-/* ---------- Footer tagline as a stacked logo: blackletter "Analog soul" over script "digital solutions",
-   with a gold sparkle rule between. Real text, so it reads as one phrase. ---------- */
+/* ---------- Footer tagline as a stacked logo: blackletter "Analog soul" (Pirata One) over a retro terminal-font
+   "DIGITAL SOLUTIONS_" (VT323), with a gold sparkle rule between. Real text, so it reads as one phrase.
+   (comment corrected 12/18/26: the second line was described as a script font) ---------- */
 .footer-logo { display: grid; justify-items: center; gap: 0.15em; margin: 0.4rem 0 1.1rem; font-size: clamp(1.3rem, 6vw, 2.2rem); line-height: 1; }
 .fl-old { font-family: 'Pirata One', Georgia, serif; font-size: 1.25em; color: var(--paper);
   -webkit-text-stroke: 4px #000; paint-order: stroke fill;   /* 4px stroke under the fill = a 2px black outline */
