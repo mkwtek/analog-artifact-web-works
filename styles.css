@@ -1544,7 +1544,7 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
   .bulb.b0 { animation: chase 1.2s steps(1) infinite; }
   .bulb.b1 { animation: chase 1.2s steps(1) infinite 0.6s; }
 }
-@media (max-width: 52em) { .site-check--sign { grid-template-columns: 1fr; justify-items: start; } .marquee-sign { max-width: 22rem; }
+@media (max-width: 52em) { .site-check--sign { grid-template-columns: 1fr; justify-items: start; } .marquee-sign { max-width: 22rem; justify-self: center; }   /* 12/30/26: sign centered over the text to match the centered button below it (was left aligned) */
 }
 /* Free site check, in-between widths (added 12/29/26): from 52em up to 72em three columns squeezed the text
    into a very narrow strip (about 139px at a 941px window). The sign now stays on the left, and the wider text
