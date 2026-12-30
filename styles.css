@@ -1546,6 +1546,16 @@ a, button, summary, input, select, textarea, label { -webkit-tap-highlight-color
 }
 @media (max-width: 52em) { .site-check--sign { grid-template-columns: 1fr; justify-items: start; } .marquee-sign { max-width: 22rem; }
 }
+/* Free site check, in-between widths (added 12/29/26): from 52em up to 72em three columns squeezed the text
+   into a very narrow strip (about 139px at a 941px window). The sign now stays on the left, and the wider text
+   sits on the right with the button under it. Above 72em the three-column row is unchanged; at 52em and
+   below everything still stacks. */
+@media (min-width: 52.01em) and (max-width: 72em) {
+  .site-check--sign { grid-template-columns: min(26rem, 45%) minmax(0, 1fr); }
+  .site-check--sign .marquee-sign { grid-row: 1 / span 2; }
+  .site-check--sign > div { align-self: end; }
+  .site-check--sign > .btn { grid-column: 2; justify-self: start; align-self: start; }
+}
 /* Marquee sign colors follow the reference: warm bulbs on an orange arrow */
 /* Marquee bulbs: warm yellow, a single line down the arrow's column like the reference */
 /* Marquee bulbs ring the teal arrow in harvest gold */
